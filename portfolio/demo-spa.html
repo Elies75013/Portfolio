@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Colette — Institut Beauté & Spa · Paris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fdf8f5;--bg2:#f7f0ea;--bg3:#efe5db;--rose:#c2836e;--rose2:#d9a08c;--dark:#2a1f1a;--muted:#9a847a;--border:#e8d9d0;--r:2px}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--dark);font-family:'Jost',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;height:68px;background:rgba(253,248,245,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Gilda Display',serif;font-size:1.25rem;color:var(--dark);text-decoration:none;letter-spacing:.06em}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--dark)}
+.nav-cta{background:var(--rose);color:white;font-size:.78rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;padding:.6rem 1.4rem;border-radius:var(--r);text-decoration:none;transition:background .2s}
+.nav-cta:hover{background:var(--rose2)}
+/* HERO */
+.hero{padding-top:68px;display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.hero-left{background:var(--bg3);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-orb{width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(194,131,110,.18) 0%,transparent 70%);position:absolute}
+.hero-circle{width:280px;height:280px;border-radius:50%;border:1px solid rgba(194,131,110,.25);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.75rem;position:relative;z-index:1}
+.hero-circle-txt{font-family:'Gilda Display',serif;font-size:3.5rem;color:rgba(194,131,110,.2)}
+.hero-circle-lbl{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hero-right{display:flex;flex-direction:column;justify-content:center;padding:4rem}
+.hero-tag{display:inline-block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);margin-bottom:1.75rem}
+.hero-right h1{font-family:'Gilda Display',serif;font-size:clamp(2.8rem,5vw,4.5rem);font-weight:400;line-height:1.1;letter-spacing:.02em;margin-bottom:1.25rem}
+.hero-right h1 em{font-style:italic}
+.hero-right p{color:var(--muted);font-size:.95rem;line-height:1.75;max-width:360px;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-rose{background:var(--rose);color:white;font-size:.78rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;padding:.85rem 2rem;border-radius:var(--r);text-decoration:none;transition:background .2s}
+.btn-rose:hover{background:var(--rose2)}
+.btn-outline{background:transparent;color:var(--dark);border:1px solid var(--border);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;padding:.85rem 2rem;border-radius:var(--r);text-decoration:none;transition:border-color .2s}
+.btn-outline:hover{border-color:var(--dark)}
+/* SOINS */
+.soins{padding:6rem 2rem;background:var(--bg2)}
+.ctr{max-width:1100px;margin:0 auto}
+.sec-eyebrow{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);margin-bottom:.75rem}
+.sec-h2{font-family:'Gilda Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);font-weight:400;letter-spacing:.02em;margin-bottom:.75rem}
+.sec-lead{color:var(--muted);font-size:.9rem;max-width:500px;line-height:1.7;margin-bottom:3.5rem}
+.soins-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.soin-card{background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:2.5rem 2rem;transition:box-shadow .3s}
+.soin-card:hover{box-shadow:0 8px 32px rgba(194,131,110,.12)}
+.soin-icon{width:48px;height:48px;border-radius:50%;background:var(--bg3);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;color:var(--rose)}
+.soin-name{font-family:'Gilda Display',serif;font-size:1.2rem;font-weight:400;margin-bottom:.6rem}
+.soin-desc{font-size:.85rem;color:var(--muted);line-height:1.65;margin-bottom:1.25rem}
+.soin-duration{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rose)}
+.soin-price{font-family:'Gilda Display',serif;font-size:1.1rem;margin-top:.25rem}
+/* RITUAL */
+.ritual{padding:6rem 2rem}
+.ritual-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.ritual-left .sec-lead{max-width:none}
+.ritual-steps{list-style:none;margin-top:2rem;display:flex;flex-direction:column;gap:1.25rem}
+.ritual-step{display:flex;gap:1.25rem;align-items:flex-start}
+.rs-num{font-family:'Gilda Display',serif;font-size:1.5rem;color:var(--rose);line-height:1;flex-shrink:0;width:28px}
+.rs-title{font-weight:500;font-size:.92rem;margin-bottom:.25rem}
+.rs-desc{font-size:.83rem;color:var(--muted);line-height:1.6}
+.ritual-visual{background:var(--bg3);border-radius:4px;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;border:1px solid var(--border)}
+.ritual-ph{font-family:'Gilda Display',serif;font-size:5rem;color:rgba(194,131,110,.15)}
+.ritual-ph-lbl{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+/* BOOKING */
+.booking{padding:6rem 2rem;background:var(--dark);color:white}
+.booking .sec-eyebrow{color:var(--rose2)}
+.booking .sec-h2{color:white}
+.booking .sec-lead{color:rgba(255,255,255,.45)}
+.booking-form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-top:3rem;max-width:800px}
+.bf-full{grid-column:1/-1}
+.fg{display:flex;flex-direction:column;gap:.4rem}
+.fg label{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.fg input,.fg select{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:white;font-family:'Jost',sans-serif;font-size:.9rem;padding:.75rem 1rem;border-radius:var(--r);outline:none;transition:border-color .2s}
+.fg input::placeholder{color:rgba(255,255,255,.2)}
+.fg input:focus,.fg select:focus{border-color:var(--rose2)}
+.fg select option{background:#2a1f1a}
+footer{background:var(--dark);border-top:1px solid rgba(255,255,255,.06);padding:2.5rem 2rem}
+footer .ctr{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.f-logo{font-family:'Gilda Display',serif;font-size:1.1rem;color:white;text-decoration:none}
+.f-links{display:flex;gap:2rem}
+.f-links a{color:rgba(255,255,255,.35);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:color .2s}
+.f-links a:hover{color:white}
+.f-copy{font-size:.72rem;color:rgba(255,255,255,.18)}
+.pbadge{position:fixed;bottom:1.25rem;left:1.25rem;z-index:200;background:rgba(253,248,245,.92);border:1px solid var(--border);border-radius:var(--r);padding:.5rem .85rem;backdrop-filter:blur(8px);text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.pbadge-dot{width:6px;height:6px;border-radius:50%;background:var(--rose)}
+.pbadge-txt{font-size:.7rem;color:var(--muted);white-space:nowrap}
+.pbadge-txt strong{color:var(--dark);font-weight:500}
+@media(max-width:900px){nav{padding:0 1.25rem}.nav-links{display:none}.hero{grid-template-columns:1fr}.hero-left{min-height:50vw}.soins-grid,.ritual-grid{grid-template-columns:1fr}.booking-form{grid-template-columns:1fr}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s,transform .65s}
+.reveal.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="#">Maison Colette</a>
+  <ul class="nav-links">
+    <li><a href="#soins">Soins</a></li>
+    <li><a href="#ritual">Rituel</a></li>
+    <li><a href="#booking">Réserver</a></li>
+  </ul>
+  <a class="nav-cta" href="#booking">Prendre RDV</a>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <div class="hero-orb"></div>
+    <div class="hero-circle">
+      <div class="hero-circle-txt">✿</div>
+      <div class="hero-circle-lbl">Institut · Paris 8e</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-tag">Beauté · Bien-être · Spa</div>
+    <h1>L'art de<br>prendre soin<br><em>de soi.</em></h1>
+    <p>Un espace conçu pour s'extraire du rythme de la ville. Soins visage, massages, rituels corps — des mains expertes au service de votre équilibre.</p>
+    <div class="hero-btns">
+      <a class="btn-rose" href="#booking">Réserver un soin</a>
+      <a class="btn-outline" href="#soins">Découvrir</a>
+    </div>
+  </div>
+</section>
+
+<section class="soins" id="soins">
+  <div class="ctr">
+    <div class="sec-eyebrow reveal">Notre Carte</div>
+    <h2 class="sec-h2 reveal">Les soins</h2>
+    <p class="sec-lead reveal">Des protocoles développés avec des partenaires cosmétiques premium, adaptés à chaque type de peau et chaque besoin.</p>
+    <div class="soins-grid">
+      <div class="soin-card reveal">
+        <div class="soin-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 8v4l3 3"/></svg></div>
+        <div class="soin-name">Soin Visage Signature</div>
+        <p class="soin-desc">Notre protocole maison : nettoyage, exfoliation enzymique, masque hydratant et modelage du visage. Résultat visible dès la première séance.</p>
+        <div class="soin-duration">75 minutes</div>
+        <div class="soin-price">120 €</div>
+      </div>
+      <div class="soin-card reveal">
+        <div class="soin-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+        <div class="soin-name">Massage Balinais</div>
+        <p class="soin-desc">Technique ancestrale aux huiles chaudes. Pressions profondes sur les méridiens, pétrissages et effleurages longs pour libérer les tensions.</p>
+        <div class="soin-duration">90 minutes</div>
+        <div class="soin-price">145 €</div>
+      </div>
+      <div class="soin-card reveal">
+        <div class="soin-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <div class="soin-name">Rituel Corps Complet</div>
+        <p class="soin-desc">Gommage corps, enveloppement à l'argile, hydrothérapie et massage relaxant. Une parenthèse totale de 2 heures.</p>
+        <div class="soin-duration">120 minutes</div>
+        <div class="soin-price">210 €</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ritual" id="ritual">
+  <div class="ctr">
+    <div class="ritual-grid">
+      <div class="ritual-left reveal">
+        <div class="sec-eyebrow">Notre Philosophie</div>
+        <h2 class="sec-h2">Le rituel<br>Colette</h2>
+        <p class="sec-lead">Chaque visite est pensée comme une expérience totale, du premier contact à votre départ. Pas une simple prestation — un moment pour vous.</p>
+        <ul class="ritual-steps">
+          <li class="ritual-step"><div class="rs-num">01</div><div><div class="rs-title">Consultation personnalisée</div><div class="rs-desc">Bilan peau ou corps de 10 minutes pour adapter chaque protocole à votre profil.</div></div></li>
+          <li class="ritual-step"><div class="rs-num">02</div><div><div class="rs-title">Espace de préparation</div><div class="rs-desc">Accès au coin tisanes et à l'espace détente 15 minutes avant votre soin.</div></div></li>
+          <li class="ritual-step"><div class="rs-num">03</div><div><div class="rs-title">Suivi post-soin</div><div class="rs-desc">Recommandations produits et conseils adaptés pour prolonger les effets chez vous.</div></div></li>
+        </ul>
+      </div>
+      <div class="ritual-visual reveal">
+        <div class="ritual-ph">✿</div>
+        <div class="ritual-ph-lbl">Espace bien-être</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="ctr">
+    <div class="sec-eyebrow reveal">Réservation</div>
+    <h2 class="sec-h2 reveal">Prendre rendez-vous</h2>
+    <p class="sec-lead reveal">Confirmation sous 2h par SMS ou email. Pour les cadeaux, une e-carte cadeau est disponible.</p>
+    <form class="booking-form reveal" onsubmit="e=>e.preventDefault()">
+      <div class="fg"><label>Prénom</label><input type="text" placeholder="Sophie"></div>
+      <div class="fg"><label>Nom</label><input type="text" placeholder="Martin"></div>
+      <div class="fg"><label>Téléphone</label><input type="tel" placeholder="06 XX XX XX XX"></div>
+      <div class="fg"><label>Soin souhaité</label><select><option>Soin Visage Signature (75 min)</option><option>Massage Balinais (90 min)</option><option>Rituel Corps Complet (120 min)</option><option>Offrir une e-carte cadeau</option></select></div>
+      <div class="fg"><label>Date souhaitée</label><input type="date"></div>
+      <div class="fg"><label>Créneau</label><select><option>Matin (9h–12h)</option><option>Après-midi (14h–18h)</option><option>En soirée (18h–20h)</option></select></div>
+      <div class="bf-full"><button type="submit" style="width:100%;background:var(--rose);color:white;border:none;font-family:'Jost',sans-serif;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;padding:1rem;border-radius:var(--r);cursor:pointer;transition:background .2s" onmouseover="this.style.background='#d9a08c'" onmouseout="this.style.background='#c2836e'">Confirmer ma demande</button></div>
+    </form>
+  </div>
+</section>
+
+<footer><div class="ctr">
+  <a class="f-logo" href="#">Maison Colette</a>
+  <div class="f-links"><a href="#soins">Soins</a><a href="#ritual">Rituel</a><a href="#booking">RDV</a></div>
+  <p class="f-copy">© 2026 Maison Colette · Paris 8e · Site réalisé par <a href="index.html" style="color:rgba(194,131,110,.4);text-decoration:none">Elies.dev</a></p>
+</div></footer>
+
+<a class="pbadge" href="index.html"><div class="pbadge-dot"></div><span class="pbadge-txt">Concept · Réalisé par <strong>Elies.dev</strong></span></a>
+
+<script>
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.07+'s';obs.observe(el)});
+</script>
+</body>
+</html>

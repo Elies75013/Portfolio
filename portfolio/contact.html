@@ -1,0 +1,321 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Contactez Elies Benyahia — Développeur Web Freelance. Demande de devis, mission freelance ou CDI.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<title>Contact — Elies.dev</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234c84ff'/><text x='16' y='23' text-anchor='middle' font-family='system-ui' font-weight='800' font-size='20' fill='white'>E</text></svg>">
+</head>
+<body>
+<header class="hdr">
+  <a class="logo" href="index.html"><img class="logo-img" src="ChatGPT Image 6 mars 2026, 15_11_55.png" alt="Elies.dev"><span class="dot"></span></a>
+  <nav>
+    <a href="index.html" data-i18n="nav_home">Accueil</a>
+    <a href="skills.html" data-i18n="nav_skills">Compétences</a>
+    <a href="projects.html" data-i18n="nav_projects">Projets</a>
+    <a href="contact.html" class="active" data-i18n="nav_contact">Contact</a>
+  </nav>
+  <div class="hdr-r">
+    <a class="ico" href="https://github.com/Elies75013" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+      <svg width="17" height="17" viewBox="0 0 16 16" fill="none"><path d="M8 .198a8 8 0 00-2.53 15.59c.4.074.55-.174.55-.386 0-.19-.007-.693-.01-1.36-2.01.437-2.43-.97-2.43-.97-.364-.925-.89-1.172-.89-1.172-.727-.497.055-.487.055-.487.803.057 1.225.825 1.225.825.714 1.223 1.873.87 2.33.665.073-.517.28-.87.507-1.07-1.602-.183-3.287-.801-3.287-3.566 0-.788.282-1.433.744-1.937-.075-.183-.323-.922.07-1.922 0 0 .606-.194 1.986.737A6.9 6.9 0 018 4.847c.614.003 1.233.083 1.81.244 1.38-.931 1.985-.737 1.985-.737.394 1 .147 1.74.072 1.923.463.504.744 1.15.744 1.937 0 2.776-1.688 3.38-3.295 3.56.287.247.543.735.543 1.48 0 1.069-.01 1.932-.01 2.195 0 .214.146.463.555.385A8 8 0 008 .198z" fill="currentColor"/></svg>
+    </a>
+    <div class="ctrl-group">
+      <button class="ctrl-btn on" id="langFR" onclick="setLang('fr')">FR</button>
+      <button class="ctrl-btn" id="langEN" onclick="setLang('en')">EN</button>
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg id="iconSun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg id="iconMoon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html" data-i18n="nav_home">Accueil</a>
+  <a href="skills.html" data-i18n="nav_skills">Compétences</a>
+  <a href="projects.html" data-i18n="nav_projects">Projets</a>
+  <a href="contact.html" data-i18n="nav_contact">Contact</a>
+</div>
+
+<div style="padding-top:62px">
+  <div class="page-hero">
+    <div class="ctr">
+      <div class="lbl" data-i18n="c_pg_lbl">Travaillons ensemble</div>
+      <h1 data-i18n-html="c_pg_h1">Démarrons votre<br>projet <em>maintenant.</em></h1>
+      <p class="hero-sub" data-i18n="c_pg_sub">Décrivez votre besoin, je vous réponds sous 24h avec une estimation et une proposition claire.</p>
+    </div>
+  </div>
+
+  <section class="contact-section">
+    <div class="ctr">
+      <div class="contact-grid">
+
+        <div>
+          <div class="success-msg" id="successMsg">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="c_success_msg">Message envoyé — je vous réponds sous 24h !</span>
+          </div>
+          <form class="form-wrap" id="contactForm" novalidate>
+            <!-- Honeypot anti-bot — ne jamais supprimer -->
+            <input type="checkbox" name="botcheck" id="botcheck" style="display:none!important" tabindex="-1" autocomplete="off">
+            <div class="form-row">
+              <div class="field">
+                <label for="name" data-i18n="c_form_name">Nom</label>
+                <input type="text" id="name" name="name" autocomplete="name" data-i18n-placeholder="c_ph_name" placeholder="Votre nom" required>
+              </div>
+              <div class="field">
+                <label for="email" data-i18n="c_form_email">Email</label>
+                <input type="email" id="email" name="email" autocomplete="email" data-i18n-placeholder="c_ph_email" placeholder="vous@exemple.com" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="type" data-i18n="c_form_type">Type de projet</label>
+              <select id="type" name="type">
+                <option value="" data-i18n="c_type_opt">Sélectionner...</option>
+                <option data-i18n="c_type_vitrine">Site vitrine</option>
+                <option data-i18n="c_type_ecom">E-commerce</option>
+                <option data-i18n="c_type_webapp">Application web</option>
+                <option data-i18n="c_type_integ">Intégration HTML/CSS</option>
+                <option data-i18n="c_type_full">Développement fullstack</option>
+                <option data-i18n="c_type_other">Autre</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="budget" data-i18n="c_form_budget">Budget estimé</label>
+              <select id="budget" name="budget">
+                <option value="" data-i18n="c_budget_opt">Sélectionner...</option>
+                <option data-i18n="c_budget_1">Moins de 500€</option>
+                <option data-i18n="c_budget_2">500€ – 1 500€</option>
+                <option data-i18n="c_budget_3">1 500€ – 3 000€</option>
+                <option data-i18n="c_budget_4">3 000€ et plus</option>
+                <option data-i18n="c_budget_5">À définir ensemble</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="message" data-i18n="c_form_message">Description du projet</label>
+              <textarea id="message" name="message" data-i18n-placeholder="c_ph_message" placeholder="Décrivez votre projet, vos besoins, vos délais..." required></textarea>
+            </div>
+            <div class="submit-row">
+              <button type="submit" class="btn-submit">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                <span data-i18n="c_form_submit">Envoyer le message</span>
+              </button>
+              <p class="form-note" data-i18n-html="c_form_note">Je réponds sous 24h<br>en jours ouvrés.</p>
+            </div>
+          </form>
+        </div>
+
+        <div class="contact-aside">
+          <div class="aside-block">
+            <div class="aside-block-label" data-i18n="c_avail_lbl">Disponibilité</div>
+            <div><span class="avail-badge"><span class="avail-badge-dot"></span><span data-i18n="c_avail_badge">Disponible immédiatement</span></span></div>
+            <div class="aside-block-sub" data-i18n="c_avail_sub">Ouvert aux missions freelance courtes et longues durées, en remote ou sur Paris.</div>
+          </div>
+          <div class="aside-block">
+            <div class="aside-block-label" data-i18n="c_find_lbl">Me retrouver sur</div>
+            <div class="contact-links">
+              <a class="contact-link" href="https://www.malt.fr" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                <span data-i18n="c_malt_name">Profil Malt</span>
+                <span data-i18n="c_malt_sub">Freelance ↗</span>
+              </a>
+              <a class="contact-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+                <span data-i18n="c_linkedin_name">LinkedIn</span>
+                <span data-i18n="c_linkedin_sub">Réseau ↗</span>
+              </a>
+              <a class="contact-link" href="https://github.com/Elies75013" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 .198a8 8 0 00-2.53 15.59c.4.074.55-.174.55-.386 0-.19-.007-.693-.01-1.36-2.01.437-2.43-.97-2.43-.97-.364-.925-.89-1.172-.89-1.172-.727-.497.055-.487.055-.487.803.057 1.225.825 1.225.825.714 1.223 1.873.87 2.33.665.073-.517.28-.87.507-1.07-1.602-.183-3.287-.801-3.287-3.566 0-.788.282-1.433.744-1.937-.075-.183-.323-.922.07-1.922 0 0 .606-.194 1.986.737A6.9 6.9 0 018 4.847c.614.003 1.233.083 1.81.244 1.38-.931 1.985-.737 1.985-.737.394 1 .147 1.74.072 1.923.463.504.744 1.15.744 1.937 0 2.776-1.688 3.38-3.295 3.56.287.247.543.735.543 1.48 0 1.069-.01 1.932-.01 2.195 0 .214.146.463.555.385A8 8 0 008 .198z" fill="currentColor"/></svg>
+                <span data-i18n="c_github_name">GitHub</span>
+                <span data-i18n="c_github_sub">Code ↗</span>
+              </a>
+            </div>
+          </div>
+          <div class="aside-block">
+            <div class="aside-block-label" data-i18n="c_loc_lbl">Localisation</div>
+            <div class="aside-block-val" data-i18n="c_loc_val">Paris, France</div>
+            <div class="aside-block-sub" data-i18n="c_loc_sub">Disponible en remote partout en France. Déplacements possibles en Île-de-France et région parisienne.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p data-i18n="footer_txt">© 2026 Elies Benyahia · Développeur Web Freelance · Paris</p>
+  <div class="f-links">
+    <a href="https://github.com/Elies75013" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="contact.html" data-i18n="nav_contact">Contact</a>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script>
+// ═══════════════════════════════════════════════════
+//  CONFIGURATION MAIL — Web3Forms (gratuit)
+//  1. Va sur https://web3forms.com
+//  2. Entre ton email → reçois ta clé par email
+//  3. Remplace la valeur ci-dessous par ta clé
+// ═══════════════════════════════════════════════════
+const WEB3FORMS_KEY = 'ab0232e9-b13e-4ed3-a659-b8dd3615c51e';
+
+// ── Anti-spam helpers ────────────────────────────
+const _formLoadedAt = Date.now(); // timing: humain met > 3s à remplir
+let   _lastSentAt   = 0;          // rate-limit: 30s entre deux envois
+
+// ── Form — validation + envoi réel ───────────────
+document.getElementById('contactForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  // 1. Honeypot — si coché → bot silencieusement ignoré
+  if (document.getElementById('botcheck').checked) return;
+
+  // 2. Timing check — rempli en < 3s = bot
+  if (Date.now() - _formLoadedAt < 3000) return;
+
+  // 3. Rate-limit — empêche le spam de bouton
+  if (Date.now() - _lastSentAt < 30000) {
+    showGlobalErr('Merci de patienter 30 secondes avant un nouvel envoi.');
+    return;
+  }
+
+  // 4. Nettoyage erreurs précédentes
+  this.querySelectorAll('.field-err').forEach(el => el.remove());
+  this.querySelectorAll('.err').forEach(el => el.classList.remove('err'));
+  const prevGlobal = document.getElementById('_sendErr');
+  if (prevGlobal) prevGlobal.remove();
+
+  const nameEl    = this.querySelector('#name');
+  const emailEl   = this.querySelector('#email');
+  const messageEl = this.querySelector('#message');
+  const typeEl    = this.querySelector('#type');
+  const budgetEl  = this.querySelector('#budget');
+  let valid = true;
+
+  function fieldErr(input, txt) {
+    input.classList.add('err');
+    const s = document.createElement('span');
+    s.className = 'field-err';
+    s.textContent = txt;
+    input.parentNode.appendChild(s);
+    valid = false;
+  }
+
+  function showGlobalErr(txt) {
+    let d = document.getElementById('_sendErr');
+    if (!d) {
+      d = document.createElement('p');
+      d.id = '_sendErr';
+      d.className = 'global-err';
+      document.querySelector('.submit-row').after(d);
+    }
+    d.textContent = txt;
+  }
+
+  // 5. Validation champs
+  const nameVal   = nameEl.value.trim();
+  const emailVal  = emailEl.value.trim();
+  const msgVal    = messageEl.value.trim();
+  const typeVal   = typeEl.options[typeEl.selectedIndex]?.textContent || '';
+  const budgetVal = budgetEl.options[budgetEl.selectedIndex]?.textContent || '';
+
+  if (!nameVal)                                               fieldErr(nameEl,    'Ce champ est requis.');
+  if (!emailVal)                                              fieldErr(emailEl,   'Ce champ est requis.');
+  else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(emailVal))    fieldErr(emailEl,   'Email invalide.');
+  if (!msgVal || msgVal.length < 10)                          fieldErr(messageEl, 'Minimum 10 caractères.');
+
+  if (!valid) return;
+
+  // 6. Vérification clé configurée
+  if (!WEB3FORMS_KEY || WEB3FORMS_KEY === 'VOTRE_CLE_WEB3FORMS') {
+    showGlobalErr('⚠ Clé Web3Forms non configurée — voir le commentaire dans contact.html.');
+    return;
+  }
+
+  // 7. État chargement
+  const btn  = this.querySelector('.btn-submit');
+  const lbl  = btn.querySelector('span');
+  const orig = lbl.textContent;
+  btn.disabled = true;
+  lbl.textContent = 'Envoi en cours...';
+
+  // 8. Envoi
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key:      WEB3FORMS_KEY,
+        subject:         `[Portfolio] Nouveau contact de ${nameVal}`,
+        from_name:       'Portfolio Elies.dev',
+        name:            nameVal,
+        email:           emailVal,
+        'type-projet':   typeVal  || 'Non précisé',
+        budget:          budgetVal || 'Non précisé',
+        message:         msgVal,
+        botcheck:        false
+      })
+    });
+
+    const json = await res.json();
+
+    if (res.ok && json.success) {
+      _lastSentAt = Date.now();
+      this.style.display = 'none';
+      document.getElementById('successMsg').style.display = 'flex';
+    } else {
+      throw new Error(json.message || 'Erreur serveur');
+    }
+  } catch (err) {
+    btn.disabled = false;
+    lbl.textContent = orig;
+    showGlobalErr('Échec d\'envoi. Vérifiez votre connexion ou contactez-moi directement par email.');
+  }
+});
+// Cursor glow
+const glow = document.createElement('div');
+glow.id = 'cursor-glow';
+document.body.appendChild(glow);
+document.addEventListener('mousemove', e => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+});
+// Scroll progress
+const prog = document.createElement('div');
+prog.className = 'scroll-progress';
+document.body.appendChild(prog);
+window.addEventListener('scroll', () => {
+  const p = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+  prog.style.width = (p * 100) + '%';
+}, {passive: true});
+// Scroll reveal
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); revObs.unobserve(e.target); }});
+}, {threshold: 0.1});
+document.querySelectorAll('.aside-block, .contact-link, .field').forEach((el, i) => {
+  el.classList.add('reveal');
+  el.style.transitionDelay = (i % 5) * 0.07 + 's';
+  revObs.observe(el);
+});
+// Magnetic buttons
+document.querySelectorAll('.btn-submit').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const r = btn.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width/2) * 0.18;
+    const y = (e.clientY - r.top - r.height/2) * 0.18;
+    btn.style.transform = `translate(${x}px,${y}px) translateY(-2px)`;
+  });
+  btn.addEventListener('mouseleave', () => btn.style.transform = '');
+});
+</script>
+</body>
+</html>

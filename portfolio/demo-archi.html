@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haus — Studio d'Architecture · Paris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f9f8f6;--bg2:#f2f0ed;--bg3:#e8e5e0;--dark:#141210;--dark2:#1e1c18;--accent:#d4a853;--muted:#8c8880;--border:#e0ddd8;--r:2px}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--dark);font-family:'Inter',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;height:64px;background:rgba(249,248,246,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;color:var(--dark);text-decoration:none;letter-spacing:.04em;text-transform:uppercase}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--dark)}
+.nav-contact{background:var(--dark);color:white;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding:.55rem 1.25rem;border-radius:var(--r);text-decoration:none;transition:background .2s}
+.nav-contact:hover{background:var(--dark2)}
+/* HERO — ultra minimal */
+.hero{padding-top:64px;display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.hero-left{padding:5rem 4rem;display:flex;flex-direction:column;justify-content:space-between}
+.hero-top{}
+.hero-eyebrow{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:3rem}
+.hero-left h1{font-family:'Syne',sans-serif;font-size:clamp(3rem,5.5vw,5.5rem);font-weight:800;line-height:1.0;letter-spacing:-.04em;color:var(--dark);margin-bottom:2rem}
+.hero-left h1 .line-accent{color:var(--accent)}
+.hero-left p{color:var(--muted);font-size:.97rem;line-height:1.75;max-width:400px;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:1rem}
+.btn-dark{background:var(--dark);color:white;font-size:.8rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;padding:.8rem 1.75rem;border-radius:var(--r);text-decoration:none;transition:background .2s}
+.btn-dark:hover{background:var(--dark2)}
+.btn-outline{background:transparent;color:var(--dark);border:1px solid var(--border);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:.8rem 1.75rem;border-radius:var(--r);text-decoration:none;transition:border-color .2s}
+.btn-outline:hover{border-color:var(--dark)}
+.hero-bottom{display:flex;gap:3rem;padding-top:3rem;border-top:1px solid var(--border)}
+.hb-stat-n{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:700;color:var(--dark);line-height:1}
+.hb-stat-lbl{font-size:.72rem;color:var(--muted);letter-spacing:.06em;margin-top:.2rem}
+.hero-right{background:var(--bg3);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hero-ph{display:flex;flex-direction:column;align-items:center;gap:1rem;position:relative;z-index:1}
+.hero-ph-shape{width:180px;height:240px;border:1.5px solid rgba(20,18,16,.12);position:relative}
+.hero-ph-shape::before{content:'';position:absolute;top:16px;left:16px;right:-16px;bottom:-16px;border:1px solid rgba(20,18,16,.07)}
+.hero-ph-lbl{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hero-right-tag{position:absolute;top:2.5rem;right:2.5rem;background:white;border:1px solid var(--border);border-radius:var(--r);padding:.6rem 1rem}
+.hrt-n{font-family:'Syne',sans-serif;font-size:.85rem;font-weight:700;color:var(--accent)}
+.hrt-lbl{font-size:.68rem;color:var(--muted)}
+/* PROJETS */
+.projets{padding:6rem 2rem}
+.ctr{max-width:1200px;margin:0 auto}
+.sec-eyebrow{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:.75rem}
+.sec-h2{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;letter-spacing:-.04em;margin-bottom:.75rem}
+.sec-lead{color:var(--muted);font-size:.9rem;max-width:480px;line-height:1.7;margin-bottom:3.5rem}
+.proj-list{display:flex;flex-direction:column;gap:1.5px;background:var(--border)}
+.proj-item{background:var(--bg);display:grid;grid-template-columns:60px 1fr 200px 120px;gap:2rem;align-items:center;padding:2rem 1.75rem;transition:background .25s;cursor:default}
+.proj-item:hover{background:var(--bg2)}
+.pi-num{font-family:'Syne',sans-serif;font-size:.75rem;font-weight:700;color:var(--muted);letter-spacing:.1em}
+.pi-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:-.02em}
+.pi-sub{font-size:.8rem;color:var(--muted);margin-top:.15rem}
+.pi-tags{display:flex;gap:.5rem;flex-wrap:wrap}
+.pi-tag{background:var(--bg3);border:1px solid var(--border);border-radius:2px;padding:.2rem .6rem;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pi-year{font-family:'Syne',sans-serif;font-size:.82rem;font-weight:500;color:var(--muted);text-align:right}
+/* APPROACH */
+.approach{padding:6rem 2rem;background:var(--dark);color:white}
+.approach .sec-h2{color:white}
+.approach .sec-eyebrow{color:var(--accent)}
+.ap-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;background:rgba(255,255,255,.06);margin-top:3rem}
+.ap-item{background:var(--dark2);padding:3rem 2.5rem}
+.ap-num{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.15em;color:rgba(255,255,255,.2);margin-bottom:1.25rem}
+.ap-title{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;letter-spacing:-.02em;color:white;margin-bottom:.75rem}
+.ap-desc{font-size:.85rem;color:rgba(255,255,255,.45);line-height:1.7}
+/* CTA */
+.cta-s{padding:6rem 2rem}
+.cta-inner{max-width:800px;margin:0 auto;display:grid;grid-template-columns:1fr 280px;gap:4rem;align-items:center;padding:4rem;background:var(--bg2);border:1px solid var(--border)}
+.cta-inner h2{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.04em;margin-bottom:1rem}
+.cta-inner p{color:var(--muted);font-size:.9rem;line-height:1.7}
+.cta-actions{display:flex;flex-direction:column;gap:1rem}
+.cta-actions a{text-align:center}
+footer{background:var(--dark);color:white;padding:2.5rem 2rem}
+footer .ctr{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;max-width:1200px}
+.f-logo{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:white;text-decoration:none}
+.f-links{display:flex;gap:2rem}
+.f-links a{color:rgba(255,255,255,.4);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:color .2s}
+.f-links a:hover{color:white}
+.f-copy{font-size:.72rem;color:rgba(255,255,255,.2)}
+.pbadge{position:fixed;bottom:1.25rem;left:1.25rem;z-index:200;background:rgba(249,248,246,.92);border:1px solid var(--border);border-radius:var(--r);padding:.5rem .85rem;backdrop-filter:blur(8px);text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.pbadge-dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.pbadge-txt{font-size:.7rem;color:var(--muted);white-space:nowrap}
+.pbadge-txt strong{color:var(--dark);font-weight:500}
+@media(max-width:1000px){.hero{grid-template-columns:1fr}.hero-right{min-height:40vw}.proj-item{grid-template-columns:40px 1fr 100px}.pi-tags{display:none}.cta-inner{grid-template-columns:1fr}.ap-grid{grid-template-columns:1fr}}
+@media(max-width:700px){nav{padding:0 1.25rem}.nav-links{display:none}.hero-left{padding:3rem 1.5rem}.proj-item{grid-template-columns:1fr;gap:.5rem}.pi-num,.pi-year{display:none}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s,transform .65s}
+.reveal.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="#">Haus</a>
+  <ul class="nav-links">
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#approach">Approche</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-contact" href="#contact">Nous contacter</a>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <div class="hero-top">
+      <div class="hero-eyebrow">Studio d'Architecture · Paris · Fondé en 2014</div>
+      <h1>Construire<br>avec<br><span class="line-accent">intention.</span></h1>
+      <p>Architecture résidentielle et tertiaire. Nous concevons des espaces qui durent, qui respirent et qui servent leurs habitants.</p>
+      <div class="hero-btns">
+        <a class="btn-dark" href="#projets">Voir les projets</a>
+        <a class="btn-outline" href="#contact">Discuter d'un projet</a>
+      </div>
+    </div>
+    <div class="hero-bottom">
+      <div><div class="hb-stat-n">64</div><div class="hb-stat-lbl">Projets réalisés</div></div>
+      <div><div class="hb-stat-n">11</div><div class="hb-stat-lbl">Années d'expertise</div></div>
+      <div><div class="hb-stat-n">4</div><div class="hb-stat-lbl">Prix d'architecture</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-ph">
+      <div class="hero-ph-shape"></div>
+      <div class="hero-ph-lbl">Portfolio visuel</div>
+    </div>
+    <div class="hero-right-tag">
+      <div class="hrt-n">Haus Studio</div>
+      <div class="hrt-lbl">Paris 11e · Architecture & Intérieur</div>
+    </div>
+  </div>
+</section>
+
+<section class="projets" id="projets">
+  <div class="ctr">
+    <div class="sec-eyebrow reveal">Réalisations</div>
+    <h2 class="sec-h2 reveal">Projets sélectionnés</h2>
+    <p class="sec-lead reveal">Une sélection de projets résidentiels et tertiaires réalisés entre 2019 et 2026.</p>
+    <div class="proj-list">
+      <div class="proj-item reveal"><div class="pi-num">001</div><div><div class="pi-title">Villa Mireille</div><div class="pi-sub">Maison individuelle · Biarritz</div></div><div class="pi-tags"><span class="pi-tag">Résidentiel</span><span class="pi-tag">Neuf</span></div><div class="pi-year">2025</div></div>
+      <div class="proj-item reveal"><div class="pi-num">002</div><div><div class="pi-title">Bureaux Lumea</div><div class="pi-sub">1 200 m² · Paris 8e</div></div><div class="pi-tags"><span class="pi-tag">Tertiaire</span><span class="pi-tag">Rénovation</span></div><div class="pi-year">2024</div></div>
+      <div class="proj-item reveal"><div class="pi-num">003</div><div><div class="pi-title">Loft Canal Saint-Martin</div><div class="pi-sub">Appartement 120 m² · Paris 10e</div></div><div class="pi-tags"><span class="pi-tag">Intérieur</span><span class="pi-tag">Rénovation</span></div><div class="pi-year">2024</div></div>
+      <div class="proj-item reveal"><div class="pi-num">004</div><div><div class="pi-title">Restaurant Volta</div><div class="pi-sub">Design intérieur · Lyon</div></div><div class="pi-tags"><span class="pi-tag">Commercial</span><span class="pi-tag">Intérieur</span></div><div class="pi-year">2023</div></div>
+      <div class="proj-item reveal"><div class="pi-num">005</div><div><div class="pi-title">Résidence Les Ormes</div><div class="pi-sub">12 logements · Bordeaux</div></div><div class="pi-tags"><span class="pi-tag">Résidentiel</span><span class="pi-tag">Collectif</span></div><div class="pi-year">2022</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="approach" id="approach">
+  <div class="ctr">
+    <div class="sec-eyebrow reveal">Méthode</div>
+    <h2 class="sec-h2 reveal">Notre approche</h2>
+    <div class="ap-grid">
+      <div class="ap-item reveal"><div class="ap-num">01 /</div><div class="ap-title">Écouter d'abord</div><p class="ap-desc">Chaque projet commence par une écoute longue et attentive. Votre mode de vie, vos habitudes, ce que vous aimez sans le savoir encore.</p></div>
+      <div class="ap-item reveal"><div class="ap-num">02 /</div><div class="ap-title">Concevoir juste</div><p class="ap-desc">Pas de signature formelle imposée. Nous cherchons la solution la plus juste pour ce projet, ce lieu, ce client. L'architecture sans ego.</p></div>
+      <div class="ap-item reveal"><div class="ap-num">03 /</div><div class="ap-title">Construire durable</div><p class="ap-desc">Matériaux sains, performance thermique, impact environnemental minimisé. La durabilité n'est pas une option, c'est un fondement.</p></div>
+      <div class="ap-item reveal"><div class="ap-num">04 /</div><div class="ap-title">Accompagner entièrement</div><p class="ap-desc">Du premier croquis à la remise des clés, nous gérons l'intégralité du projet. Un seul interlocuteur, une seule responsabilité.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-s" id="contact">
+  <div class="ctr">
+    <div class="cta-inner reveal">
+      <div>
+        <div class="sec-eyebrow">Contact</div>
+        <h2>Vous avez<br>un projet ?</h2>
+        <p>Partagez-nous votre idée, aussi imprécise soit-elle. Nous proposons une première rencontre gratuite de 45 minutes pour explorer les possibilités ensemble.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn-dark" href="mailto:hello@haus-studio.fr">Prendre contact →</a>
+        <a class="btn-outline" href="tel:+33143000000">01 43 XX XX XX</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="ctr">
+  <a class="f-logo" href="#">Haus</a>
+  <div class="f-links"><a href="#projets">Projets</a><a href="#approach">Approche</a><a href="#contact">Contact</a></div>
+  <p class="f-copy">© 2026 Haus Studio · Architecture · Site réalisé par <a href="index.html" style="color:rgba(212,168,83,.4);text-decoration:none">Elies.dev</a></p>
+</div></footer>
+
+<a class="pbadge" href="index.html"><div class="pbadge-dot"></div><span class="pbadge-txt">Concept · Réalisé par <strong>Elies.dev</strong></span></a>
+
+<script>
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.07+'s';obs.observe(el)});
+</script>
+</body>
+</html>

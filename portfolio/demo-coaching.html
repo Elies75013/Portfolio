@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORMA Studio — Coach Sportif Personnel · Paris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:     #f7f6f3;
+  --bg2:    #ffffff;
+  --bg3:    #f0efe9;
+  --dark:   #111110;
+  --dark2:  #2a2a28;
+  --green:  #059669;
+  --green2: #10b981;
+  --muted:  #6b6b68;
+  --border: #e2e1da;
+  --r:      6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--dark);
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem;
+  height: 68px;
+  background: rgba(247,246,243,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--dark);
+  letter-spacing: -.02em;
+  text-decoration: none;
+}
+.nav-logo span {
+  display: inline-block;
+  width: 8px; height: 8px;
+  background: var(--green);
+  border-radius: 50%;
+  margin-left: 4px;
+  vertical-align: middle;
+  margin-bottom: 2px;
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: .88rem;
+  font-weight: 400;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--dark); }
+.nav-cta {
+  background: var(--dark);
+  color: white;
+  font-family: 'Outfit', sans-serif;
+  font-size: .85rem;
+  font-weight: 500;
+  padding: .6rem 1.4rem;
+  border-radius: var(--r);
+  text-decoration: none;
+  transition: background .2s, transform .15s;
+  border: none; cursor: pointer;
+}
+.nav-cta:hover { background: var(--dark2); transform: translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  padding-top: 68px;
+  min-height: 100vh;
+  display: flex; align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg-shape {
+  position: absolute; top: -10%; right: -5%;
+  width: 55%; aspect-ratio: 1;
+  background: radial-gradient(ellipse at center, rgba(5,150,105,.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-bg-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(17,17,16,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17,17,16,.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+.hero-inner {
+  position: relative; z-index: 1;
+  max-width: 1080px; margin: 0 auto;
+  padding: 5rem 2rem;
+  display: grid; grid-template-columns: 1fr 420px;
+  gap: 4rem; align-items: center;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: rgba(5,150,105,.1);
+  color: var(--green);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: .4rem .9rem;
+  border-radius: 100px;
+  margin-bottom: 1.5rem;
+}
+.hero-badge-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; }
+.hero h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -.03em;
+  color: var(--dark);
+  margin-bottom: 1.25rem;
+}
+.hero h1 .accent { color: var(--green); }
+.hero-sub {
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 440px;
+  margin-bottom: 2.5rem;
+  line-height: 1.65;
+}
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.btn-primary {
+  background: var(--green);
+  color: white;
+  font-family: 'Outfit', sans-serif;
+  font-size: .9rem;
+  font-weight: 600;
+  padding: .9rem 2rem;
+  border-radius: var(--r);
+  text-decoration: none;
+  border: none; cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+.btn-primary:hover { background: var(--green2); transform: translateY(-1px); }
+.btn-outline {
+  background: transparent;
+  color: var(--dark);
+  border: 1.5px solid var(--border);
+  font-family: 'Outfit', sans-serif;
+  font-size: .9rem;
+  font-weight: 500;
+  padding: .9rem 2rem;
+  border-radius: var(--r);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color .2s, transform .15s;
+}
+.btn-outline:hover { border-color: var(--dark); transform: translateY(-1px); }
+.hero-stats { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+.stat-item {}
+.stat-n {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.8rem; font-weight: 800;
+  color: var(--dark); line-height: 1;
+  margin-bottom: .15rem;
+  letter-spacing: -.03em;
+}
+.stat-n span { color: var(--green); }
+.stat-lbl { font-size: .78rem; color: var(--muted); }
+
+/* Hero card */
+.hero-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 40px rgba(17,17,16,.07);
+}
+.hero-card-header {
+  display: flex; align-items: center; gap: .75rem;
+  margin-bottom: 1.5rem;
+}
+.hc-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, #059669, #10b981);
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1rem;
+  flex-shrink: 0;
+}
+.hc-name { font-weight: 600; font-size: .95rem; color: var(--dark); line-height: 1.2; }
+.hc-role { font-size: .78rem; color: var(--muted); }
+.hero-card-body { }
+.hc-program-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: .78rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--muted); margin-bottom: 1rem;
+}
+.hc-program-week {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  gap: 4px; margin-bottom: 1.5rem;
+}
+.hc-day {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Outfit', sans-serif; font-size: .72rem; font-weight: 600;
+  text-transform: uppercase;
+}
+.hc-day.active { background: var(--green); color: white; }
+.hc-day.rest { background: var(--bg3); color: var(--muted); }
+.hc-day.today { background: var(--dark); color: white; position: relative; }
+.hc-metric-row { display: flex; gap: .75rem; }
+.hc-metric {
+  flex: 1; background: var(--bg3); border-radius: 8px; padding: .85rem;
+}
+.hc-metric-val {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.2rem; font-weight: 700; color: var(--dark);
+  line-height: 1; margin-bottom: .2rem;
+}
+.hc-metric-lbl { font-size: .7rem; color: var(--muted); }
+.hc-progress { margin-top: 1.25rem; }
+.hc-progress-header { display: flex; justify-content: space-between; margin-bottom: .5rem; }
+.hc-progress-lbl { font-size: .78rem; color: var(--muted); }
+.hc-progress-val { font-size: .78rem; font-weight: 600; color: var(--green); }
+.hc-progress-bar { height: 6px; background: var(--bg3); border-radius: 100px; overflow: hidden; }
+.hc-progress-fill { height: 100%; background: linear-gradient(to right, var(--green), var(--green2)); border-radius: 100px; width: 73%; }
+
+/* ── SECTION BASE ── */
+section { padding: 6rem 2rem; }
+.ctr { max-width: 1080px; margin: 0 auto; }
+.sec-badge {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: .72rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--green); margin-bottom: 1rem;
+}
+.sec-h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  color: var(--dark);
+  line-height: 1.1;
+  margin-bottom: .75rem;
+}
+.sec-lead { color: var(--muted); font-size: .95rem; max-width: 500px; }
+.sec-head { margin-bottom: 3.5rem; }
+
+/* ── PROGRAMS ── */
+.programs-section { background: var(--bg2); }
+.programs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.prog-card {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+  cursor: default;
+}
+.prog-card:hover {
+  border-color: var(--green);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(5,150,105,.1);
+}
+.prog-card.featured {
+  background: var(--dark);
+  border-color: var(--dark);
+  color: white;
+}
+.prog-card.featured:hover { border-color: var(--green2); }
+.prog-tag {
+  display: inline-block;
+  font-size: .68rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  padding: .3rem .75rem; border-radius: 100px;
+  background: rgba(5,150,105,.1); color: var(--green);
+  margin-bottom: 1.25rem;
+}
+.prog-card.featured .prog-tag { background: rgba(16,185,129,.2); color: var(--green2); }
+.prog-icon {
+  width: 48px; height: 48px; border-radius: 10px;
+  background: var(--bg3);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1rem; color: var(--green);
+}
+.prog-card.featured .prog-icon { background: rgba(255,255,255,.08); }
+.prog-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.15rem; font-weight: 700;
+  color: var(--dark); letter-spacing: -.02em;
+  margin-bottom: .5rem;
+}
+.prog-card.featured .prog-name { color: white; }
+.prog-desc {
+  font-size: .87rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.5rem;
+}
+.prog-card.featured .prog-desc { color: rgba(255,255,255,.55); }
+.prog-features { list-style: none; margin-bottom: 2rem; display: flex; flex-direction: column; gap: .55rem; }
+.prog-features li {
+  font-size: .85rem; color: var(--dark2);
+  display: flex; align-items: center; gap: .6rem;
+}
+.prog-card.featured .prog-features li { color: rgba(255,255,255,.8); }
+.prog-features li::before {
+  content: '';
+  width: 14px; height: 14px; border-radius: 50%;
+  background: rgba(5,150,105,.15);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='10' viewBox='0 0 10 10' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 5l2 2 4-4' stroke='%23059669' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: center;
+}
+.prog-price {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.5rem; font-weight: 800;
+  color: var(--dark); letter-spacing: -.03em;
+  margin-bottom: 1rem;
+}
+.prog-price span { font-size: .85rem; font-weight: 400; color: var(--muted); }
+.prog-card.featured .prog-price { color: white; }
+.prog-btn {
+  display: block; width: 100%; text-align: center;
+  background: var(--dark);
+  color: white;
+  font-family: 'Outfit', sans-serif; font-size: .85rem; font-weight: 600;
+  padding: .8rem 1.5rem; border-radius: var(--r);
+  text-decoration: none; border: none; cursor: pointer;
+  transition: background .2s;
+}
+.prog-btn:hover { background: var(--dark2); }
+.prog-card.featured .prog-btn { background: var(--green); }
+.prog-card.featured .prog-btn:hover { background: var(--green2); }
+
+/* ── ABOUT ── */
+.about-section { }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.about-visual {
+  position: relative;
+}
+.about-ph {
+  aspect-ratio: 3/4;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  gap: .75rem;
+  position: relative;
+}
+.about-ph-icon { font-size: 3.5rem; color: var(--green); opacity: .2; }
+.about-ph-lbl { font-size: .75rem; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+.about-stat-float {
+  position: absolute; bottom: -1.5rem; right: -1.5rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 8px 32px rgba(17,17,16,.08);
+  min-width: 160px;
+}
+.asf-n {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2rem; font-weight: 800;
+  color: var(--green); letter-spacing: -.04em;
+  line-height: 1;
+}
+.asf-lbl { font-size: .78rem; color: var(--muted); margin-top: .2rem; }
+.about-content { }
+.about-content .sec-lead { max-width: none; margin-bottom: 1.5rem; }
+.about-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 2rem; }
+.about-tag {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 100px; padding: .35rem .9rem;
+  font-size: .78rem; color: var(--dark2); font-weight: 400;
+}
+.certif-list { list-style: none; display: flex; flex-direction: column; gap: .75rem; }
+.certif-item {
+  display: flex; align-items: center; gap: .75rem;
+  font-size: .88rem; color: var(--dark2);
+}
+.certif-badge {
+  width: 28px; height: 28px; border-radius: 6px;
+  background: rgba(5,150,105,.1);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--green); flex-shrink: 0;
+}
+
+/* ── TESTIMONIALS ── */
+.testi-section { background: var(--dark); }
+.testi-section .sec-h2 { color: white; }
+.testi-section .sec-lead { color: rgba(255,255,255,.5); }
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.testi-card {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 12px;
+  padding: 2rem;
+}
+.testi-stars { color: var(--green2); font-size: .85rem; margin-bottom: 1rem; letter-spacing: 2px; }
+.testi-text {
+  font-size: .9rem; color: rgba(255,255,255,.7);
+  line-height: 1.65; margin-bottom: 1.5rem;
+  font-style: italic;
+}
+.testi-author { display: flex; align-items: center; gap: .75rem; }
+.testi-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  font-family: 'Outfit', sans-serif; font-weight: 700; font-size: .85rem;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.testi-name { font-size: .85rem; font-weight: 600; color: white; line-height: 1.2; }
+.testi-meta { font-size: .75rem; color: rgba(255,255,255,.4); }
+
+/* ── CTA ── */
+.cta-section { text-align: center; }
+.cta-inner {
+  background: linear-gradient(135deg, var(--green) 0%, #047857 100%);
+  border-radius: 20px;
+  padding: 5rem 3rem;
+  position: relative; overflow: hidden;
+}
+.cta-inner::before {
+  content: '';
+  position: absolute; top: -50%; right: -10%;
+  width: 500px; aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(255,255,255,.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-inner h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800; letter-spacing: -.03em;
+  color: white; margin-bottom: 1rem;
+}
+.cta-inner p { color: rgba(255,255,255,.75); max-width: 440px; margin: 0 auto 2.5rem; font-size: 1rem; }
+.btn-white {
+  background: white;
+  color: var(--green);
+  font-family: 'Outfit', sans-serif;
+  font-size: .9rem; font-weight: 700;
+  padding: 1rem 2.5rem; border-radius: var(--r);
+  text-decoration: none; border: none; cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+  display: inline-block;
+}
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+.cta-note { margin-top: 1rem; font-size: .8rem; color: rgba(255,255,255,.55); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark);
+  padding: 3rem 2rem;
+}
+.footer-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1.5rem;
+}
+.footer-logo {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.15rem; font-weight: 700;
+  color: white; text-decoration: none; letter-spacing: -.02em;
+}
+.footer-logo span { color: var(--green); }
+.footer-links { display: flex; gap: 2rem; list-style: none; flex-wrap: wrap; }
+.footer-links a {
+  text-decoration: none; color: rgba(255,255,255,.4);
+  font-size: .83rem; transition: color .2s;
+}
+.footer-links a:hover { color: white; }
+.footer-copy { font-size: .75rem; color: rgba(255,255,255,.25); }
+
+/* ── PORTFOLIO BADGE ── */
+.portfolio-badge {
+  position: fixed; bottom: 1.25rem; left: 1.25rem; z-index: 200;
+  background: rgba(247,246,243,.92);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: .5rem .85rem;
+  backdrop-filter: blur(8px);
+  text-decoration: none;
+  display: flex; align-items: center; gap: .5rem;
+  box-shadow: 0 2px 12px rgba(17,17,16,.08);
+  transition: box-shadow .2s;
+}
+.portfolio-badge:hover { box-shadow: 0 4px 20px rgba(5,150,105,.15); }
+.portfolio-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+.portfolio-badge-txt { font-size: .7rem; color: var(--muted); white-space: nowrap; }
+.portfolio-badge-txt strong { color: var(--dark); font-weight: 600; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1000px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-card { max-width: 420px; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .about-ph { aspect-ratio: 16/8; }
+  .about-stat-float { right: 1rem; bottom: -1rem; }
+}
+@media (max-width: 800px) {
+  nav { padding: 0 1.25rem; }
+  .nav-links { display: none; }
+  .programs-grid { grid-template-columns: 1fr; }
+  .testi-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  section { padding: 4rem 1.25rem; }
+  .hero-inner { padding: 4rem 1.25rem; }
+  .hero-actions { flex-direction: column; }
+  .hero-stats { gap: 1.5rem; }
+  .cta-inner { padding: 3rem 1.5rem; }
+}
+
+/* ── ANIMATIONS ── */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">FORMA<span></span></a>
+  <ul class="nav-links">
+    <li><a href="#programs">Programmes</a></li>
+    <li><a href="#about">Le Coach</a></li>
+    <li><a href="#testi">Résultats</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Séance gratuite</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-bg-shape"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge reveal">
+        <div class="hero-badge-dot"></div>
+        Coach certifié BPJEPS · Paris
+      </div>
+      <h1 class="reveal">Transformez<br>votre corps.<br><span class="accent">Pour de bon.</span></h1>
+      <p class="hero-sub reveal">Coaching sportif personnalisé en ligne et en cabinet. Des programmes construits autour de vous — votre corps, vos objectifs, votre emploi du temps.</p>
+      <div class="hero-actions reveal">
+        <a class="btn-primary" href="#contact">Commencer maintenant — gratuit</a>
+        <a class="btn-outline" href="#programs">Voir les programmes</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="stat-item">
+          <div class="stat-n">140<span>+</span></div>
+          <div class="stat-lbl">Clients accompagnés</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-n">4.9<span>★</span></div>
+          <div class="stat-lbl">Note moyenne</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-n">7<span>ans</span></div>
+          <div class="stat-lbl">D'expérience</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-card reveal">
+      <div class="hero-card-header">
+        <div class="hc-avatar">KL</div>
+        <div>
+          <div class="hc-name">Karim L.</div>
+          <div class="hc-role">Programme Force · Semaine 8/12</div>
+        </div>
+      </div>
+      <div class="hero-card-body">
+        <div class="hc-program-title">Planning semaine</div>
+        <div class="hc-program-week">
+          <div class="hc-day active">L</div>
+          <div class="hc-day rest">M</div>
+          <div class="hc-day active">M</div>
+          <div class="hc-day today">J</div>
+          <div class="hc-day active">V</div>
+          <div class="hc-day rest">S</div>
+          <div class="hc-day rest">D</div>
+        </div>
+        <div class="hc-metric-row">
+          <div class="hc-metric">
+            <div class="hc-metric-val">3 820</div>
+            <div class="hc-metric-lbl">kcal brûlées</div>
+          </div>
+          <div class="hc-metric">
+            <div class="hc-metric-val">−4.2 kg</div>
+            <div class="hc-metric-lbl">depuis le début</div>
+          </div>
+        </div>
+        <div class="hc-progress">
+          <div class="hc-progress-header">
+            <span class="hc-progress-lbl">Progression programme</span>
+            <span class="hc-progress-val">73 %</span>
+          </div>
+          <div class="hc-progress-bar">
+            <div class="hc-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="programs-section" id="programs">
+  <div class="ctr">
+    <div class="sec-head reveal">
+      <div class="sec-badge">Programmes</div>
+      <h2 class="sec-h2">Choisissez votre<br>parcours</h2>
+      <p class="sec-lead">Chaque programme est construit sur-mesure après un bilan initial gratuit. Pas de méthode générique — juste ce qui marche pour vous.</p>
+    </div>
+    <div class="programs-grid">
+      <div class="prog-card reveal">
+        <div class="prog-tag">Débutant</div>
+        <div class="prog-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6L12 2z"/></svg>
+        </div>
+        <div class="prog-name">Starter</div>
+        <p class="prog-desc">Idéal pour reprendre le sport sans blessure. On pose des bases solides, on travaille la mobilité et on crée une habitude durable.</p>
+        <ul class="prog-features">
+          <li>2 séances / semaine (45 min)</li>
+          <li>Programme nutrition simplifié</li>
+          <li>Accès à l'app FORMA</li>
+          <li>Suivi mensuel par vidéo</li>
+        </ul>
+        <div class="prog-price">79 € <span>/ mois</span></div>
+        <a class="prog-btn" href="#contact">Commencer</a>
+      </div>
+      <div class="prog-card featured reveal">
+        <div class="prog-tag">⚡ Recommandé</div>
+        <div class="prog-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <div class="prog-name">Transform</div>
+        <p class="prog-desc">Le programme complet pour ceux qui veulent des résultats visibles en 12 semaines. Coaching intensif avec suivi hebdomadaire.</p>
+        <ul class="prog-features">
+          <li>4 séances / semaine (60 min)</li>
+          <li>Plan nutrition personnalisé</li>
+          <li>Appels hebdo 30 min</li>
+          <li>Ajustements en temps réel</li>
+          <li>Accès illimité par message</li>
+        </ul>
+        <div class="prog-price">149 € <span>/ mois</span></div>
+        <a class="prog-btn" href="#contact">Commencer</a>
+      </div>
+      <div class="prog-card reveal">
+        <div class="prog-tag">Performance</div>
+        <div class="prog-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        </div>
+        <div class="prog-name">Elite</div>
+        <p class="prog-desc">Pour les sportifs confirmés qui visent la compétition ou la performance maximale. Protocoles avancés, périodisation complète.</p>
+        <ul class="prog-features">
+          <li>6 séances / semaine (75 min)</li>
+          <li>Nutrition de compétition</li>
+          <li>Analyse biomécanique</li>
+          <li>Accompagnement illimité</li>
+          <li>Suivi sanguin trimestriel</li>
+        </ul>
+        <div class="prog-price">249 € <span>/ mois</span></div>
+        <a class="prog-btn" href="#contact">Commencer</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="ctr">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-ph">
+          <div class="about-ph-icon">
+            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a7 7 0 0113 0"/></svg>
+          </div>
+          <div class="about-ph-lbl">Photo du coach</div>
+        </div>
+        <div class="about-stat-float">
+          <div class="asf-n">140+</div>
+          <div class="asf-lbl">transformations<br>réussies</div>
+        </div>
+      </div>
+      <div class="about-content reveal">
+        <div class="sec-badge">Le Coach</div>
+        <h2 class="sec-h2">Lucas Morel</h2>
+        <p class="sec-lead">Diplômé BPJEPS Activités de la Forme et certifié Precision Nutrition (PN1), j'accompagne des femmes et des hommes de tous niveaux depuis 7 ans.</p>
+        <p class="sec-lead" style="margin-top:.75rem">Ma conviction : les régimes et les séances marathon ne fonctionnent pas sur le long terme. Ce qui fonctionne, c'est un programme adapté à votre vie réelle — pas l'inverse.</p>
+        <div class="about-tags">
+          <span class="about-tag">Perte de poids</span>
+          <span class="about-tag">Prise de masse</span>
+          <span class="about-tag">Remise en forme</span>
+          <span class="about-tag">Prépa compétition</span>
+          <span class="about-tag">Post-natal</span>
+          <span class="about-tag">Running</span>
+        </div>
+        <ul class="certif-list">
+          <li class="certif-item">
+            <div class="certif-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            BPJEPS Activités de la Forme — CREPS Paris 2017
+          </li>
+          <li class="certif-item">
+            <div class="certif-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            Precision Nutrition Level 1 — 2020
+          </li>
+          <li class="certif-item">
+            <div class="certif-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            FMS — Functional Movement Screen — 2021
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section" id="testi">
+  <div class="ctr">
+    <div class="sec-head reveal">
+      <div class="sec-badge" style="color:var(--green2)">Témoignages</div>
+      <h2 class="sec-h2">Des résultats,<br>pas des promesses</h2>
+      <p class="sec-lead">140+ clients accompagnés. Voici ce qu'ils en disent.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"En 3 mois avec Lucas, j'ai perdu 8 kg sans jamais me sentir en régime. Il a compris mon mode de vie et construit quelque chose que je pouvais vraiment tenir."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">SC</div>
+          <div>
+            <div class="testi-name">Sarah C.</div>
+            <div class="testi-meta">Programme Transform · 3 mois</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Je faisais du sport depuis 5 ans sans vraiment progresser. Depuis que Lucas a restructuré mon entraînement, j'ai gagné 6 kg de muscle en 4 mois. Bluffant."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#ea580c,#fb923c)">MR</div>
+          <div>
+            <div class="testi-name">Marc R.</div>
+            <div class="testi-meta">Programme Elite · 6 mois</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Après ma grossesse, j'étais perdue. Lucas a été à l'écoute, patient et professionnel. 4 mois plus tard, je me sens mieux dans mon corps qu'avant d'être enceinte."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#0891b2,#38bdf8)">AL</div>
+          <div>
+            <div class="testi-name">Amélie L.</div>
+            <div class="testi-meta">Programme Starter · Post-natal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact" style="padding:6rem 2rem">
+  <div class="ctr">
+    <div class="cta-inner reveal">
+      <h2>Prêt à commencer ?</h2>
+      <p>La première séance de bilan est offerte, sans engagement. On fait le point ensemble sur vos objectifs et je vous propose un programme adapté.</p>
+      <a class="btn-white" href="mailto:lucas@forma-studio.fr">Réserver ma séance gratuite</a>
+      <p class="cta-note">Réponse sous 24h · Aucun engagement · Première séance offerte</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <a class="footer-logo" href="#hero">FORMA<span>.</span></a>
+    <ul class="footer-links">
+      <li><a href="#programs">Programmes</a></li>
+      <li><a href="#about">Le Coach</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 FORMA Studio · Site réalisé par <a href="index.html" style="color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,.4)'">Elies.dev</a></p>
+  </div>
+</footer>
+
+<!-- PORTFOLIO BADGE -->
+<a class="portfolio-badge" href="index.html">
+  <div class="portfolio-badge-dot"></div>
+  <span class="portfolio-badge-txt">Concept · Réalisé par <strong>Elies.dev</strong></span>
+</a>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }});
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i % 5) * 0.08 + 's';
+  obs.observe(el);
+});
+
+// Nav on scroll
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  nav.style.boxShadow = window.scrollY > 40 ? '0 2px 20px rgba(17,17,16,.08)' : 'none';
+}, { passive: true });
+
+// Smooth active states for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>

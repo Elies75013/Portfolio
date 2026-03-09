@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus — La plateforme analytics tout-en-un</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0614;--bg2:#0f0a1e;--bg3:#150f2a;--purple:#8b5cf6;--purple2:#a78bfa;--pink:#ec4899;--text:#f0ecff;--muted:#7c73a0;--border:rgba(139,92,246,.18);--r:6px}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;height:68px;background:rgba(10,6,20,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-size:1.15rem;font-weight:700;color:var(--text);text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:.5rem}
+.nav-logo-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--pink))}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.85rem;font-weight:400;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-actions{display:flex;gap:.75rem;align-items:center}
+.btn-nav-ghost{color:var(--text);font-size:.85rem;font-weight:500;text-decoration:none;padding:.5rem 1rem;transition:color .2s}
+.btn-nav-ghost:hover{color:var(--purple2)}
+.btn-nav-cta{background:linear-gradient(135deg,var(--purple),var(--pink));color:white;font-size:.82rem;font-weight:600;padding:.55rem 1.3rem;border-radius:var(--r);text-decoration:none;transition:opacity .2s}
+.btn-nav-cta:hover{opacity:.85}
+/* HERO */
+.hero{padding:calc(68px + 5rem) 2rem 5rem;position:relative;overflow:hidden;text-align:center}
+.hero-blob1{position:absolute;top:-20%;left:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(139,92,246,.15) 0%,transparent 70%);pointer-events:none}
+.hero-blob2{position:absolute;top:-10%;right:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(236,72,153,.1) 0%,transparent 70%);pointer-events:none}
+.hero-pill{display:inline-flex;align-items:center;gap:.6rem;background:rgba(139,92,246,.1);border:1px solid var(--border);border-radius:100px;padding:.4rem 1rem;font-size:.78rem;font-weight:500;color:var(--purple2);margin-bottom:2rem}
+.hero-pill-badge{background:var(--purple);color:white;font-size:.65rem;font-weight:700;padding:.15rem .5rem;border-radius:100px;letter-spacing:.04em}
+h1{font-size:clamp(2.8rem,6vw,5rem);font-weight:800;line-height:1.1;letter-spacing:-.04em;max-width:800px;margin:0 auto 1.25rem}
+h1 .grad{background:linear-gradient(135deg,var(--purple2),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{color:var(--muted);font-size:1.05rem;max-width:520px;margin:0 auto 2.5rem;line-height:1.65}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
+.btn-primary{background:linear-gradient(135deg,var(--purple),var(--pink));color:white;font-weight:700;font-size:.9rem;padding:.9rem 2.2rem;border-radius:var(--r);text-decoration:none;transition:opacity .2s,transform .15s}
+.btn-primary:hover{opacity:.9;transform:translateY(-1px)}
+.btn-secondary{background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--text);font-size:.9rem;font-weight:500;padding:.9rem 2.2rem;border-radius:var(--r);text-decoration:none;transition:border-color .2s}
+.btn-secondary:hover{border-color:rgba(139,92,246,.5)}
+.hero-note{font-size:.78rem;color:var(--muted)}
+/* DASHBOARD MOCKUP */
+.mockup-wrap{max-width:900px;margin:4rem auto 0;padding:0 1rem;position:relative}
+.mockup-wrap::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:400px;background:radial-gradient(ellipse,rgba(139,92,246,.12) 0%,transparent 70%);pointer-events:none}
+.mockup{background:var(--bg3);border:1px solid var(--border);border-radius:12px;overflow:hidden;position:relative;z-index:1}
+.mockup-bar{background:rgba(255,255,255,.04);border-bottom:1px solid var(--border);padding:.65rem 1.25rem;display:flex;align-items:center;gap:.5rem}
+.mb-dot{width:10px;height:10px;border-radius:50%}
+.mb-url{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:4px;padding:.25rem .75rem;font-size:.72rem;color:var(--muted);margin:0 .75rem}
+.mockup-content{display:grid;grid-template-columns:200px 1fr;min-height:340px}
+.m-sidebar{background:rgba(255,255,255,.02);border-right:1px solid var(--border);padding:1.25rem}
+.m-nav-item{padding:.5rem .75rem;border-radius:4px;font-size:.78rem;color:var(--muted);margin-bottom:.25rem}
+.m-nav-item.on{background:rgba(139,92,246,.15);color:var(--purple2)}
+.m-main{padding:1.5rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;align-content:start}
+.m-stat{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:6px;padding:1rem}
+.m-stat-n{font-size:1.4rem;font-weight:700;margin-bottom:.2rem}
+.m-stat-lbl{font-size:.68rem;color:var(--muted)}
+.m-chart{grid-column:1/-1;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:6px;padding:1rem;height:120px;display:flex;align-items:flex-end;gap:6px}
+.m-bar{flex:1;background:linear-gradient(to top,var(--purple),var(--purple2));border-radius:2px 2px 0 0;opacity:.7}
+/* FEATURES */
+.features{padding:7rem 2rem}
+.ctr{max-width:1100px;margin:0 auto}
+.sec-tag{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--purple2);margin-bottom:1rem}
+.sec-h2{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-.04em;margin-bottom:.75rem}
+.sec-lead{color:var(--muted);font-size:.95rem;max-width:480px;margin-bottom:3.5rem}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.feat-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:2rem;transition:border-color .2s,transform .2s}
+.feat-card:hover{border-color:rgba(139,92,246,.4);transform:translateY(-3px)}
+.feat-icon{width:44px;height:44px;border-radius:8px;background:rgba(139,92,246,.15);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;color:var(--purple2)}
+.feat-title{font-size:1rem;font-weight:600;margin-bottom:.5rem}
+.feat-desc{font-size:.85rem;color:var(--muted);line-height:1.65}
+/* PRICING */
+.pricing{padding:7rem 2rem;background:var(--bg2)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.price-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:2.5rem 2rem}
+.price-card.pop{background:linear-gradient(135deg,rgba(139,92,246,.12),rgba(236,72,153,.08));border-color:rgba(139,92,246,.4)}
+.pc-name{font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--purple2);margin-bottom:1rem}
+.pc-price{font-size:2.5rem;font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:.25rem}
+.pc-price span{font-size:.9rem;font-weight:400;color:var(--muted)}
+.pc-desc{font-size:.83rem;color:var(--muted);margin-bottom:1.5rem}
+.pc-features{list-style:none;display:flex;flex-direction:column;gap:.7rem;margin-bottom:2rem}
+.pc-features li{font-size:.85rem;display:flex;gap:.6rem;align-items:center}
+.pc-features li::before{content:'✓';color:var(--purple2);font-weight:700;flex-shrink:0}
+.pc-btn{display:block;text-align:center;background:rgba(139,92,246,.15);color:var(--purple2);border:1px solid var(--border);font-weight:600;font-size:.85rem;padding:.8rem;border-radius:var(--r);text-decoration:none;transition:background .2s}
+.price-card.pop .pc-btn{background:linear-gradient(135deg,var(--purple),var(--pink));color:white;border:none}
+.pc-btn:hover{opacity:.85}
+/* CTA */
+.cta-s{padding:6rem 2rem;text-align:center}
+.cta-inner{max-width:700px;margin:0 auto;padding:4rem;border:1px solid var(--border);border-radius:16px;background:var(--bg2);position:relative;overflow:hidden}
+.cta-inner::before{content:'';position:absolute;inset:-1px;background:linear-gradient(135deg,rgba(139,92,246,.15),rgba(236,72,153,.1));pointer-events:none;border-radius:16px}
+.cta-inner>*{position:relative;z-index:1}
+.cta-inner h2{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-.04em;margin-bottom:1rem}
+.cta-inner p{color:var(--muted);max-width:440px;margin:0 auto 2rem}
+footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 2rem}
+footer .ctr{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.f-logo{font-size:1rem;font-weight:700;color:var(--text);text-decoration:none}
+.f-links{display:flex;gap:2rem}
+.f-links a{color:var(--muted);font-size:.8rem;text-decoration:none;transition:color .2s}
+.f-links a:hover{color:var(--text)}
+.f-copy{font-size:.72rem;color:rgba(124,115,160,.35)}
+.pbadge{position:fixed;bottom:1.25rem;left:1.25rem;z-index:200;background:rgba(10,6,20,.9);border:1px solid var(--border);border-radius:var(--r);padding:.5rem .85rem;backdrop-filter:blur(8px);text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.pbadge-dot{width:6px;height:6px;border-radius:50%;background:var(--purple)}
+.pbadge-txt{font-size:.7rem;color:var(--muted);white-space:nowrap}
+.pbadge-txt strong{color:var(--text);font-weight:500}
+@media(max-width:900px){nav{padding:0 1.25rem}.nav-links{display:none}.feat-grid{grid-template-columns:1fr 1fr}.price-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.feat-grid{grid-template-columns:1fr}.m-sidebar{display:none}.m-main{grid-template-columns:1fr 1fr}.hero-btns{flex-direction:column;align-items:center}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.reveal.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="#"><div class="nav-logo-dot"></div>Nexus</a>
+  <ul class="nav-links">
+    <li><a href="#features">Fonctionnalités</a></li>
+    <li><a href="#pricing">Tarifs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a class="btn-nav-ghost" href="#">Connexion</a>
+    <a class="btn-nav-cta" href="#pricing">Essai gratuit</a>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-blob1"></div>
+  <div class="hero-blob2"></div>
+  <div class="hero-pill"><span class="hero-pill-badge">NEW</span>Nexus 2.0 est disponible — <strong>Découvrir →</strong></div>
+  <h1>L'analytics qui<br>vous fait <span class="grad">passer à l'action.</span></h1>
+  <p class="hero-sub">Centralise toutes vos données, détecte les opportunités et recommande des actions concrètes. Plus besoin de 12 outils différents.</p>
+  <div class="hero-btns">
+    <a class="btn-primary" href="#pricing">Commencer gratuitement</a>
+    <a class="btn-secondary" href="#features">Voir la démo</a>
+  </div>
+  <p class="hero-note">14 jours d'essai · Aucune carte requise · Annulable à tout moment</p>
+  <div class="mockup-wrap reveal">
+    <div class="mockup">
+      <div class="mockup-bar">
+        <div class="mb-dot" style="background:#ff5f57"></div>
+        <div class="mb-dot" style="background:#ffbd2e"></div>
+        <div class="mb-dot" style="background:#28ca41"></div>
+        <div class="mb-url">app.nexus.io/dashboard</div>
+      </div>
+      <div class="mockup-content">
+        <div class="m-sidebar">
+          <div class="m-nav-item on">📊 Dashboard</div>
+          <div class="m-nav-item">📈 Analytics</div>
+          <div class="m-nav-item">🎯 Conversions</div>
+          <div class="m-nav-item">👥 Utilisateurs</div>
+          <div class="m-nav-item">⚡ Automatisation</div>
+          <div class="m-nav-item">⚙️ Paramètres</div>
+        </div>
+        <div class="m-main">
+          <div class="m-stat"><div class="m-stat-n" style="color:var(--purple2)">24.8K</div><div class="m-stat-lbl">Visites ce mois</div></div>
+          <div class="m-stat"><div class="m-stat-n" style="color:#10b981">+12.4%</div><div class="m-stat-lbl">Taux conversion</div></div>
+          <div class="m-stat"><div class="m-stat-n" style="color:var(--pink)">18.2s</div><div class="m-stat-lbl">Temps moyen</div></div>
+          <div class="m-chart">
+            <div class="m-bar" style="height:40%"></div><div class="m-bar" style="height:65%"></div><div class="m-bar" style="height:50%"></div><div class="m-bar" style="height:80%"></div><div class="m-bar" style="height:60%"></div><div class="m-bar" style="height:90%"></div><div class="m-bar" style="height:70%"></div><div class="m-bar" style="height:85%"></div><div class="m-bar" style="height:75%"></div><div class="m-bar" style="height:95%"></div><div class="m-bar" style="height:80%"></div><div class="m-bar" style="height:100%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="ctr">
+    <div class="sec-tag reveal">Fonctionnalités</div>
+    <h2 class="sec-h2 reveal">Tout ce dont vous avez besoin</h2>
+    <p class="sec-lead reveal">Un seul outil pour remplacer Google Analytics, Mixpanel, Hotjar et votre spreadsheet.</p>
+    <div class="feat-grid">
+      <div class="feat-card reveal">
+        <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
+        <div class="feat-title">Analytics temps réel</div>
+        <p class="feat-desc">Visualisez vos données en temps réel. Tableaux de bord personnalisables, exports automatiques.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <div class="feat-title">IA & Recommandations</div>
+        <p class="feat-desc">Notre IA analyse vos données et génère des recommandations actionnables chaque semaine.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 012 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg></div>
+        <div class="feat-title">100+ Intégrations</div>
+        <p class="feat-desc">Shopify, Stripe, HubSpot, Slack, Google Ads — connectez votre stack en 2 minutes.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div class="feat-title">Segmentation avancée</div>
+        <p class="feat-desc">Créez des segments d'audience sur-mesure et suivez leur comportement dans le temps.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg></div>
+        <div class="feat-title">Rapports automatiques</div>
+        <p class="feat-desc">Recevez vos rapports hebdomadaires par email. PDFs professionnels prêts à partager.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+        <div class="feat-title">Sécurité & RGPD</div>
+        <p class="feat-desc">100% conforme RGPD, hébergé en Europe, chiffrement end-to-end, SOC 2 Type II.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="ctr">
+    <div class="sec-tag reveal">Tarifs</div>
+    <h2 class="sec-h2 reveal">Simple, transparent</h2>
+    <p class="sec-lead reveal" style="margin-bottom:3.5rem">Pas de frais cachés. Pas de surprise. Changez de plan à tout moment.</p>
+    <div class="price-grid">
+      <div class="price-card reveal">
+        <div class="pc-name">Starter</div>
+        <div class="pc-price">Gratuit <span>/ mois</span></div>
+        <p class="pc-desc">Pour les indépendants et petites équipes.</p>
+        <ul class="pc-features"><li>Jusqu'à 10 000 visites/mois</li><li>3 tableaux de bord</li><li>7 jours d'historique</li><li>5 intégrations</li></ul>
+        <a class="pc-btn" href="#">Commencer gratis</a>
+      </div>
+      <div class="price-card pop reveal">
+        <div class="pc-name">Growth ⚡</div>
+        <div class="pc-price">49 € <span>/ mois</span></div>
+        <p class="pc-desc">Pour les équipes en forte croissance.</p>
+        <ul class="pc-features"><li>Visites illimitées</li><li>Tableaux de bord illimités</li><li>1 an d'historique</li><li>Toutes les intégrations</li><li>Recommandations IA</li><li>Rapports automatiques</li></ul>
+        <a class="pc-btn" href="#">Essai 14 jours gratuit</a>
+      </div>
+      <div class="price-card reveal">
+        <div class="pc-name">Enterprise</div>
+        <div class="pc-price">Sur devis</div>
+        <p class="pc-desc">Pour les grandes organisations.</p>
+        <ul class="pc-features"><li>Tout Growth inclus</li><li>SSO / SAML</li><li>SLA 99.9%</li><li>Support dédié 24/7</li><li>Onboarding personnalisé</li></ul>
+        <a class="pc-btn" href="#">Contacter l'équipe</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-s" id="contact">
+  <div class="ctr">
+    <div class="cta-inner reveal">
+      <div class="sec-tag" style="justify-content:center;margin-bottom:1.25rem">Prêt à démarrer ?</div>
+      <h2>Lancez-vous.<br><span class="grad">Gratuitement.</span></h2>
+      <p>Rejoignez 2 400+ équipes qui prennent de meilleures décisions avec Nexus. Setup en 5 minutes.</p>
+      <a class="btn-primary" href="#">Créer mon compte gratuit →</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="ctr">
+  <a class="f-logo" href="#">Nexus</a>
+  <div class="f-links"><a href="#features">Fonctionnalités</a><a href="#pricing">Tarifs</a><a href="#">Docs</a><a href="#contact">Contact</a></div>
+  <p class="f-copy">© 2026 Nexus · Site réalisé par <a href="index.html" style="color:rgba(139,92,246,.4);text-decoration:none">Elies.dev</a></p>
+</div></footer>
+
+<a class="pbadge" href="index.html"><div class="pbadge-dot"></div><span class="pbadge-txt">Concept · Réalisé par <strong>Elies.dev</strong></span></a>
+
+<script>
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%5)*.07+'s';obs.observe(el)});
+</script>
+</body>
+</html>

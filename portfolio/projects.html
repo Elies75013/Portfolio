@@ -1,0 +1,402 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Projets de Elies Benyahia — Développeur Web Freelance. Fan sites, jeux, e-commerce, modules fullstack.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<title>Projets — Elies.dev</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234c84ff'/><text x='16' y='23' text-anchor='middle' font-family='system-ui' font-weight='800' font-size='20' fill='white'>E</text></svg>">
+</head>
+<body>
+<header class="hdr">
+  <a class="logo" href="index.html"><img class="logo-img" src="ChatGPT Image 6 mars 2026, 15_11_55.png" alt="Elies.dev"><span class="dot"></span></a>
+  <nav>
+    <a href="index.html" data-i18n="nav_home">Accueil</a>
+    <a href="skills.html" data-i18n="nav_skills">Compétences</a>
+    <a href="projects.html" class="active" data-i18n="nav_projects">Projets</a>
+    <a href="contact.html" data-i18n="nav_contact">Contact</a>
+  </nav>
+  <div class="hdr-r">
+    <a class="ico" href="https://github.com/Elies75013" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+      <svg width="17" height="17" viewBox="0 0 16 16" fill="none"><path d="M8 .198a8 8 0 00-2.53 15.59c.4.074.55-.174.55-.386 0-.19-.007-.693-.01-1.36-2.01.437-2.43-.97-2.43-.97-.364-.925-.89-1.172-.89-1.172-.727-.497.055-.487.055-.487.803.057 1.225.825 1.225.825.714 1.223 1.873.87 2.33.665.073-.517.28-.87.507-1.07-1.602-.183-3.287-.801-3.287-3.566 0-.788.282-1.433.744-1.937-.075-.183-.323-.922.07-1.922 0 0 .606-.194 1.986.737A6.9 6.9 0 018 4.847c.614.003 1.233.083 1.81.244 1.38-.931 1.985-.737 1.985-.737.394 1 .147 1.74.072 1.923.463.504.744 1.15.744 1.937 0 2.776-1.688 3.38-3.295 3.56.287.247.543.735.543 1.48 0 1.069-.01 1.932-.01 2.195 0 .214.146.463.555.385A8 8 0 008 .198z" fill="currentColor"/></svg>
+    </a>
+    <div class="ctrl-group">
+      <button class="ctrl-btn on" id="langFR" onclick="setLang('fr')">FR</button>
+      <button class="ctrl-btn" id="langEN" onclick="setLang('en')">EN</button>
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg id="iconSun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg id="iconMoon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+    </div>
+    <a class="cta-hdr" href="contact.html" data-i18n="cta_hdr">Me contacter</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html" data-i18n="nav_home">Accueil</a>
+  <a href="skills.html" data-i18n="nav_skills">Compétences</a>
+  <a href="projects.html" data-i18n="nav_projects">Projets</a>
+  <a href="contact.html" data-i18n="nav_contact">Contact</a>
+</div>
+
+<div style="padding-top:62px">
+  <div class="page-hero">
+    <div class="ctr">
+      <div class="lbl" data-i18n="p_pg_lbl">Portfolio · 2026</div>
+      <h1 data-i18n-html="p_pg_h1">Projets <em>réalisés</em></h1>
+      <p class="hero-sub" data-i18n="p_pg_sub">Des projets concrets, de la conception au déploiement — chaque ligne de code est disponible et auditable sur GitHub.</p>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <div class="ctr">
+      <div class="filter-inner">
+        <button class="filter-btn on" data-filter="all" data-i18n="p_filter_all">Tous les projets</button>
+        <button class="filter-btn" data-filter="frontend" data-i18n="p_filter_fe">Frontend</button>
+        <button class="filter-btn" data-filter="fullstack" data-i18n="p_filter_fs">Fullstack</button>
+        <button class="filter-btn" data-filter="ecommerce" data-i18n="p_filter_ec">E-commerce</button>
+        <button class="filter-btn" data-filter="concept" data-i18n="p_filter_concept">Concepts</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="proj-section">
+    <div class="ctr">
+      <div class="proj-slider" id="projSlider">
+        <div class="slider-arrows">
+          <div class="slider-counter"><span id="slCur">1</span> / <span id="slTotal">12</span></div>
+          <div class="slider-nav">
+            <button class="slider-btn" id="slPrev" disabled aria-label="Précédent">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button class="slider-btn" id="slNext" aria-label="Suivant">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="proj-track-wrap">
+          <div class="proj-track" id="projTrack">
+
+            <article class="proj-card" data-cat="concept">
+              <img src="1.png" alt="Racines Restaurant" loading="lazy" onerror="imgMissing(this)">
+              <div class="proj-card-body">
+                <span class="proj-card-n" data-i18n="p_c1_n">01 — Concept · Design &amp; Intégration</span>
+                <div class="proj-card-title" data-i18n="p_c1_title">Racines — Restaurant Gastronomique</div>
+                <p class="proj-card-desc" data-i18n="p_c1_desc">Landing page haut de gamme pour un restaurant parisien. Thème dark luxury, typographie Playfair Display, formulaire de réservation, menu interactif et animations au scroll.</p>
+                <div class="proj-chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Google Fonts</span></div>
+                <div class="proj-card-links">
+                  <a class="btn-p" href="demo-restaurant.html" target="_blank" rel="noopener noreferrer">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>Demo
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="proj-card" data-cat="concept">
+              <img src="2.png" alt="FORMA Studio" loading="lazy" onerror="imgMissing(this)">
+              <div class="proj-card-body">
+                <span class="proj-card-n" data-i18n="p_c2_n">02 — Concept · Design &amp; Intégration</span>
+                <div class="proj-card-title" data-i18n="p_c2_title">FORMA Studio — Coach Sportif</div>
+                <p class="proj-card-desc" data-i18n="p_c2_desc">Site vitrine moderne pour un coach personnel. Dashboard client animé, grille de programmes tarifés, témoignages et CTA conversion. Design épuré, responsive mobile-first.</p>
+                <div class="proj-chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Google Fonts</span></div>
+                <div class="proj-card-links">
+                  <a class="btn-p" href="demo-coaching.html" target="_blank" rel="noopener noreferrer">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>Demo
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="proj-card" data-cat="concept">
+              <img src="3.png" alt="Kōdo Agence" loading="lazy" onerror="imgMissing(this)">
+              <div class="proj-card-body">
+                <span class="proj-card-n" data-i18n="p_c3_n">03 — Concept · Design &amp; Intégration</span>
+                <div class="proj-card-title" data-i18n="p_c3_title">Kōdo — Agence Créative Digitale</div>
+                <p class="proj-card-desc" data-i18n="p_c3_desc">Site d'agence créative avec hero animé, portfolio filtrable et section services. Design bold, typographie soignée et micro-interactions soignées.</p>
+                <div class="proj-chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Google Fonts</span></div>
+                <div class="proj-card-links">
+                  <a class="btn-p" href="demo-agency.html" target="_blank" rel="noopener noreferrer">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>Demo
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="proj-card" data-cat="concept">
+              <img src="4.png" alt="Lumière Photographe" loading="lazy" onerror="imgMissing(this)">
+              <div class="proj-card-body">
+                <span class="proj-card-n" data-i18n="p_c4_n">04 — Concept · Design &amp; Intégration</span>
+                <div class="proj-card-title" data-i18n="p_c4_title">Lumière — Photographe Portraitiste</div>
+                <p class="proj-card-desc" data-i18n="p_c4_desc">Portfolio photographe avec galerie immersive plein-écran et lightbox. Style minimaliste, fond sombre, transitions soignées. Focus sur l'image.</p>
+                <div class="proj-chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Google Fonts</span></div>
+                <div class="proj-card-links">
+                  <a class="btn-p" href="demo-photo.html" target="_blank" rel="noopener noreferrer">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>Demo
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="proj-card" data-cat="concept">
+              <img src="5.png" alt="Maison Colette Spa" loading="lazy" onerror="imgMissing(this)">
+              <div class="proj-card-body">
+                <span class="proj-card-n" data-i18n="p_c5_n">05 — Concept · Design &amp; Intégration</span>
+                <div class="proj-card-title" data-i18n="p_c5_title">Maison Colette — Institut Beauté &amp; Spa</div>
+                <p class="proj-card-desc" data-i18n="p_c5_desc">Site vitrine luxe pour un institut de beauté parisien. Présentation des soins, ambiance raffinée, formulaire de réservation et carte cadeau.</p>
+                <div class="proj-chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Google Fonts</span></div>
+                <div class="proj-card-links">
+                  <a class="btn-p" href="demo-spa.html" target="_blank" rel="noopener noreferrer">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>Demo
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="proj-card" data-cat="concept">
+              <img src="6.png" alt="Atlas Voyages" loading="lazy" onerror="imgMissing(this)">
+              <div class="proj-card-body">
+                <span class="proj-card-n" data-i18n="p_c6_n">06 — Concept · Design &amp; Intégration</span>
+                <div class="proj-card-title" data-i18n="p_c6_title">Atlas — Voyages d'Exception</div>
+                <p class="proj-card-desc" data-i18n="p_c6_desc">Agence de voyages sur mesure. Destinations interactives, sélection filtrée, témoignages et formulaire de demande personnalisée. Visuels immersifs.</p>
+                <div class="proj-chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Google Fonts</span></div>
+                <div class="proj-card-links">
+                  <a class="btn-p" href="demo-travel.html" target="_blank" rel="noopener noreferrer">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>Demo
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="proj-card" data-cat="concept">
+              <img src="7.png" alt="Nexus SaaS" loading="lazy" onerror="imgMissing(this)">
+              <div class="proj-card-body">
+                <span class="proj-card-n" data-i18n="p_c7_n">07 — Concept · Design &amp; Intégration</span>
+                <div class="proj-card-title" data-i18n="p_c7_title">Nexus — Plateforme Analytics SaaS</div>
+                <p class="proj-card-desc" data-i18n="p_c7_desc">Landing page SaaS avec dashboard animé, grille tarifée, section onboarding et social proof. Design moderne orienté conversion.</p>
+                <div class="proj-chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Google Fonts</span></div>
+                <div class="proj-card-links">
+                  <a class="btn-p" href="demo-saas.html" target="_blank" rel="noopener noreferrer">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>Demo
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="proj-card" data-cat="concept">
+              <img src="8.png" alt="Ink & Soul Tatouage" loading="lazy" onerror="imgMissing(this)">
+              <div class="proj-card-body">
+                <span class="proj-card-n" data-i18n="p_c8_n">08 — Concept · Design &amp; Intégration</span>
+                <div class="proj-card-title" data-i18n="p_c8_title">Ink &amp; Soul — Studio de Tatouage</div>
+                <p class="proj-card-desc" data-i18n="p_c8_desc">Site de studio de tatouage avec portfolio artistique dark, profils d'artistes et formulaire de prise de RDV. Esthétique edgy et typographie percutante.</p>
+                <div class="proj-chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Google Fonts</span></div>
+                <div class="proj-card-links">
+                  <a class="btn-p" href="demo-tattoo.html" target="_blank" rel="noopener noreferrer">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>Demo
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="proj-card" data-cat="concept">
+              <img src="9.png" alt="Bloom Yoga" loading="lazy" onerror="imgMissing(this)">
+              <div class="proj-card-body">
+                <span class="proj-card-n" data-i18n="p_c9_n">09 — Concept · Design &amp; Intégration</span>
+                <div class="proj-card-title" data-i18n="p_c9_title">Bloom — Studio de Yoga &amp; Bien-être</div>
+                <p class="proj-card-desc" data-i18n="p_c9_desc">Studio de yoga avec planning de cours interactif, présentation des instructeurs et inscriptions en ligne. Ambiance apaisante, design aéré et naturel.</p>
+                <div class="proj-chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Google Fonts</span></div>
+                <div class="proj-card-links">
+                  <a class="btn-p" href="demo-yoga.html" target="_blank" rel="noopener noreferrer">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>Demo
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="proj-card" data-cat="concept">
+              <img src="10.png" alt="Vault Cabinet Avocats" loading="lazy" onerror="imgMissing(this)">
+              <div class="proj-card-body">
+                <span class="proj-card-n" data-i18n="p_c10_n">10 — Concept · Design &amp; Intégration</span>
+                <div class="proj-card-title" data-i18n="p_c10_title">Vault — Cabinet d'Avocats</div>
+                <p class="proj-card-desc" data-i18n="p_c10_desc">Site haut de gamme pour un cabinet d'avocats parisien. Présentation des expertises, équipe, publications juridiques et formulaire de contact sécurisé.</p>
+                <div class="proj-chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Google Fonts</span></div>
+                <div class="proj-card-links">
+                  <a class="btn-p" href="demo-law.html" target="_blank" rel="noopener noreferrer">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>Demo
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="proj-card" data-cat="concept">
+              <img src="11.png" alt="Drift Cocktail Bar" loading="lazy" onerror="imgMissing(this)">
+              <div class="proj-card-body">
+                <span class="proj-card-n" data-i18n="p_c11_n">11 — Concept · Design &amp; Intégration</span>
+                <div class="proj-card-title" data-i18n="p_c11_title">Drift — Cocktail Bar</div>
+                <p class="proj-card-desc" data-i18n="p_c11_desc">Site de bar à cocktails avec carte interactive, ambiance nocturne, agenda des événements et réservation de table. Design immersif et typographie expressive.</p>
+                <div class="proj-chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Google Fonts</span></div>
+                <div class="proj-card-links">
+                  <a class="btn-p" href="demo-bar.html" target="_blank" rel="noopener noreferrer">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>Demo
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="proj-card" data-cat="concept">
+              <img src="12.png" alt="Haus Architecture" loading="lazy" onerror="imgMissing(this)">
+              <div class="proj-card-body">
+                <span class="proj-card-n" data-i18n="p_c12_n">12 — Concept · Design &amp; Intégration</span>
+                <div class="proj-card-title" data-i18n="p_c12_title">Haus — Studio d'Architecture</div>
+                <p class="proj-card-desc" data-i18n="p_c12_desc">Site de studio d'architecture avec portfolio de projets filtrable, approche éditoriale, équipe et formulaire de contact. Minimalisme géométrique.</p>
+                <div class="proj-chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Google Fonts</span></div>
+                <div class="proj-card-links">
+                  <a class="btn-p" href="demo-archi.html" target="_blank" rel="noopener noreferrer">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>Demo
+                  </a>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+        <div class="slider-dots" id="sliderDots"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p data-i18n="footer_txt">© 2026 Elies Benyahia · Développeur Web Freelance · Paris</p>
+  <div class="f-links">
+    <a href="https://github.com/Elies75013" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="contact.html" data-i18n="nav_contact">Contact</a>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script>
+// Image error fallback — shows stylised placeholder for missing images
+function imgMissing(el) {
+  el.onerror = null;
+  const card = el.closest('.proj-card');
+  const titleEl = card ? card.querySelector('.proj-card-title') : null;
+  const txt = titleEl ? titleEl.textContent.trim() : el.alt || '?';
+  const initials = txt.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+  const ph = document.createElement('div');
+  ph.className = 'img-ph';
+  ph.innerHTML = `<div class="img-ph-n">${initials}</div><div class="img-ph-lbl">${txt}</div>`;
+  el.parentNode.replaceChild(ph, el);
+}
+// ── Slider engine ──────────────────────────────────────
+const track   = document.getElementById('projTrack');
+const slPrev  = document.getElementById('slPrev');
+const slNext  = document.getElementById('slNext');
+const slCur   = document.getElementById('slCur');
+const slTotal = document.getElementById('slTotal');
+const dotsWrap= document.getElementById('sliderDots');
+
+function visibleCards(){
+  return [...track.querySelectorAll('.proj-card')].filter(c=>c.style.display!=='none');
+}
+function currentIndex(){
+  const vCards=visibleCards(); if(!vCards.length) return 0;
+  let best=0,bestD=Infinity;
+  vCards.forEach((c,i)=>{
+    const d=Math.abs(c.offsetLeft-track.scrollLeft);
+    if(d<bestD){bestD=d;best=i;}
+  });
+  return best;
+}
+function updateState(){
+  const idx=currentIndex(), vCards=visibleCards();
+  slCur.textContent=idx+1;
+  slTotal.textContent=vCards.length;
+  slPrev.disabled=idx===0;
+  slNext.disabled=idx>=vCards.length-1;
+  dotsWrap.querySelectorAll('.slider-dot').forEach((d,i)=>d.classList.toggle('on',i===idx));
+}
+function scrollToCard(i){
+  const vCards=visibleCards(); if(!vCards[i]) return;
+  track.scrollTo({left:vCards[i].offsetLeft,behavior:'smooth'});
+  setTimeout(updateState,400);
+}
+function buildDots(){
+  const vCards=visibleCards();
+  dotsWrap.innerHTML='';
+  vCards.forEach((_,i)=>{
+    const d=document.createElement('button');
+    d.className='slider-dot'+(i===0?' on':'');
+    d.setAttribute('aria-label',`Projet ${i+1}`);
+    d.addEventListener('click',()=>scrollToCard(i));
+    dotsWrap.appendChild(d);
+  });
+  updateState();
+}
+slPrev.addEventListener('click',()=>scrollToCard(currentIndex()-1));
+slNext.addEventListener('click',()=>scrollToCard(currentIndex()+1));
+let scrollTid;
+track.addEventListener('scroll',()=>{clearTimeout(scrollTid);scrollTid=setTimeout(updateState,80);},{passive:true});
+// Drag
+let isDrag=false,dragX=0,dragSc=0;
+track.addEventListener('mousedown',e=>{isDrag=true;dragX=e.clientX;dragSc=track.scrollLeft;track.classList.add('dragging');});
+document.addEventListener('mousemove',e=>{if(!isDrag)return;track.scrollLeft=dragSc-(e.clientX-dragX);});
+document.addEventListener('mouseup',()=>{if(!isDrag)return;isDrag=false;track.classList.remove('dragging');setTimeout(updateState,120);});
+// Touch
+let tX=0,tSc=0;
+track.addEventListener('touchstart',e=>{tX=e.touches[0].clientX;tSc=track.scrollLeft;},{passive:true});
+track.addEventListener('touchmove',e=>{track.scrollLeft=tSc-(e.touches[0].clientX-tX);},{passive:true});
+track.addEventListener('touchend',()=>setTimeout(updateState,120),{passive:true});
+// Keyboard
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight') scrollToCard(currentIndex()+1);
+  if(e.key==='ArrowLeft')  scrollToCard(currentIndex()-1);
+});
+// Filter
+const filterBtns=document.querySelectorAll('.filter-btn');
+const allCards=[...document.querySelectorAll('.proj-card')];
+filterBtns.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    filterBtns.forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+    const f=btn.dataset.filter;
+    allCards.forEach(c=>{ c.style.display=(f==='all'||c.dataset.cat===f)?'flex':'none'; });
+    track.scrollLeft=0;
+    setTimeout(()=>{buildDots();updateState();},30);
+  });
+});
+buildDots();
+// Cursor glow
+const glow = document.createElement('div');
+glow.id = 'cursor-glow';
+document.body.appendChild(glow);
+document.addEventListener('mousemove', e => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+});
+// Scroll progress
+const prog = document.createElement('div');
+prog.className = 'scroll-progress';
+document.body.appendChild(prog);
+window.addEventListener('scroll', () => {
+  const p = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+  prog.style.width = (p * 100) + '%';
+}, {passive: true});
+// Magnetic buttons
+document.querySelectorAll('.btn-p, .btn-s').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const r = btn.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width/2) * 0.18;
+    const y = (e.clientY - r.top - r.height/2) * 0.18;
+    btn.style.transform = `translate(${x}px,${y}px) translateY(-2px)`;
+  });
+  btn.addEventListener('mouseleave', () => btn.style.transform = '');
+});
+</script>
+</body>
+</html>

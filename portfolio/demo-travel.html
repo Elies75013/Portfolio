@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlas — Voyages d'Exception · Sur Mesure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#06090f;--bg2:#0c1220;--bg3:#111a2e;--gold:#b8965a;--gold2:#d4b07a;--cream:#e8e0d0;--muted:#7a8499;--border:rgba(184,150,90,.15);--r:3px}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:'Nunito Sans',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;height:72px;background:rgba(6,9,15,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Tenor Sans',serif;font-size:1.4rem;color:var(--gold);text-decoration:none;letter-spacing:.12em;text-transform:uppercase}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--cream)}
+.nav-cta{border:1px solid var(--gold);color:var(--gold);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding:.55rem 1.4rem;border-radius:var(--r);text-decoration:none;transition:background .2s,color .2s}
+.nav-cta:hover{background:var(--gold);color:var(--bg)}
+/* HERO */
+.hero{height:100vh;min-height:640px;position:relative;display:flex;align-items:center;overflow:hidden}
+.hero-map-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 80% at 70% 50%,rgba(184,150,90,.07) 0%,transparent 65%),radial-gradient(ellipse 100% 60% at 50% 100%,rgba(6,9,15,1) 0%,transparent 50%),linear-gradient(135deg,#0d1829 0%,#06090f 60%,#09070f 100%)}
+.hero-constellation{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(184,150,90,.6) 1px,transparent 1px);background-size:80px 80px;opacity:.15;pointer-events:none}
+.hero-inner{max-width:1100px;margin:0 auto;padding:0 2rem;position:relative;z-index:1;display:grid;grid-template-columns:1fr 420px;gap:4rem;align-items:center;padding-top:72px}
+.hero-eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.hero-inner h1{font-family:'Tenor Sans',serif;font-size:clamp(3rem,6vw,5rem);font-weight:400;line-height:1.1;letter-spacing:.01em;margin-bottom:1.25rem}
+.hero-inner h1 em{font-style:italic;color:var(--gold2)}
+.hero-inner p{color:var(--muted);font-size:1rem;line-height:1.7;max-width:440px;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-gold{background:var(--gold);color:var(--bg);font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.85rem 2rem;border-radius:var(--r);text-decoration:none;transition:background .2s}
+.btn-gold:hover{background:var(--gold2)}
+.btn-ghost{background:transparent;color:var(--cream);border:1px solid rgba(232,224,208,.2);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:.85rem 2rem;border-radius:var(--r);text-decoration:none;transition:border-color .2s}
+.btn-ghost:hover{border-color:var(--cream)}
+/* SEARCH CARD */
+.search-card{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:2rem;backdrop-filter:blur(8px)}
+.sc-title{font-family:'Tenor Sans',serif;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.sc-fields{display:flex;flex-direction:column;gap:.85rem}
+.sc-field label{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
+.sc-field select,.sc-field input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--cream);font-family:'Nunito Sans',sans-serif;font-size:.88rem;padding:.7rem 1rem;border-radius:var(--r);outline:none;transition:border-color .2s}
+.sc-field select option{background:var(--bg2)}
+.sc-field select:focus,.sc-field input:focus{border-color:var(--gold)}
+.sc-btn{width:100%;background:var(--gold);color:var(--bg);border:none;font-family:'Tenor Sans',serif;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;padding:.9rem;border-radius:var(--r);cursor:pointer;margin-top:.5rem;transition:background .2s}
+.sc-btn:hover{background:var(--gold2)}
+/* DESTINATIONS */
+.dest{padding:7rem 2rem}
+.ctr{max-width:1100px;margin:0 auto}
+.sec-eyebrow{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem}
+.sec-h2{font-family:'Tenor Sans',serif;font-size:clamp(2rem,3.5vw,2.8rem);font-weight:400;letter-spacing:.02em;margin-bottom:.75rem}
+.sec-lead{color:var(--muted);font-size:.9rem;max-width:500px;line-height:1.7;margin-bottom:3.5rem}
+.dest-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:1.5px;margin-bottom:1.5px}
+.dest-row2{display:grid;grid-template-columns:1fr 1fr 2fr;gap:1.5px}
+.dest-card{background:var(--bg3);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:2rem;cursor:pointer}
+.dest-card:first-child,.dest-row2 .dest-card:last-child{aspect-ratio:auto;min-height:320px}
+.dest-card:not(:first-child),.dest-row2 .dest-card:not(:last-child){aspect-ratio:4/3}
+.dest-card-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Tenor Sans',serif;font-size:7rem;color:rgba(184,150,90,.05);letter-spacing:-.05em;user-select:none}
+.dest-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(6,9,15,.8) 0%,transparent 50%);pointer-events:none}
+.dest-info{position:relative;z-index:1}
+.dest-region{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem}
+.dest-name{font-family:'Tenor Sans',serif;font-size:1.25rem;color:var(--cream)}
+.dest-nights{font-size:.78rem;color:rgba(232,224,208,.45);margin-top:.2rem}
+/* EXPERIENCE */
+.exp{padding:7rem 2rem;background:var(--bg2)}
+.exp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.exp-item{padding:2rem;border:1px solid var(--border);border-radius:4px;transition:border-color .3s}
+.exp-item:hover{border-color:rgba(184,150,90,.4)}
+.exp-icon{font-size:1.6rem;margin-bottom:1rem;display:block}
+.exp-title{font-family:'Tenor Sans',serif;font-size:1rem;margin-bottom:.5rem}
+.exp-desc{font-size:.82rem;color:var(--muted);line-height:1.6}
+/* CTA */
+.cta-s{padding:7rem 2rem;text-align:center;background:var(--bg)}
+.cta-inner{max-width:680px;margin:0 auto;padding:4rem 3rem;border:1px solid var(--border);border-radius:8px;position:relative;overflow:hidden}
+.cta-inner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(184,150,90,.06) 0%,transparent 70%);pointer-events:none}
+.cta-inner h2{font-family:'Tenor Sans',serif;font-size:clamp(2rem,4vw,3rem);margin-bottom:1rem;position:relative;z-index:1}
+.cta-inner p{color:var(--muted);max-width:440px;margin:0 auto 2rem;position:relative;z-index:1}
+footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 2rem}
+footer .ctr{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.f-logo{font-family:'Tenor Sans',serif;font-size:1.1rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.f-links{display:flex;gap:2rem}
+.f-links a{color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:color .2s}
+.f-links a:hover{color:var(--cream)}
+.f-copy{font-size:.72rem;color:rgba(122,132,153,.35)}
+.pbadge{position:fixed;bottom:1.25rem;left:1.25rem;z-index:200;background:rgba(6,9,15,.9);border:1px solid var(--border);border-radius:var(--r);padding:.5rem .85rem;backdrop-filter:blur(8px);text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.pbadge-dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.pbadge-txt{font-size:.7rem;color:var(--muted);white-space:nowrap}
+.pbadge-txt strong{color:var(--cream);font-weight:400}
+@media(max-width:1000px){.hero-inner{grid-template-columns:1fr}.dest-grid,.dest-row2{grid-template-columns:1fr 1fr}.exp-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){nav{padding:0 1.25rem}.nav-links{display:none}.dest-grid,.dest-row2{grid-template-columns:1fr}.exp-grid{grid-template-columns:1fr}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s,transform .65s}
+.reveal.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="#">Atlas</a>
+  <ul class="nav-links">
+    <li><a href="#dest">Destinations</a></li>
+    <li><a href="#exp">Expériences</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Concevoir mon voyage</a>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-map-bg"></div>
+  <div class="hero-constellation"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Voyages sur mesure · Depuis 2015</div>
+      <h1>Le monde<br>comme vous<br>ne l'avez pas<br><em>encore vécu.</em></h1>
+      <p>Nous composons des voyages d'exception pour ceux qui refusent les circuits balisés. Chaque itinéraire est unique, chaque détail pensé pour vous.</p>
+      <div class="hero-btns">
+        <a class="btn-gold" href="#dest">Explorer les destinations</a>
+        <a class="btn-ghost" href="#contact">Demander un devis</a>
+      </div>
+    </div>
+    <div class="search-card reveal">
+      <div class="sc-title">Votre prochain voyage</div>
+      <div class="sc-fields">
+        <div class="sc-field"><label>Destination</label><select><option>Japon · Immersion culturelle</option><option>Islande · Grande nature</option><option>Maroc · Désert & Médinas</option><option>Pérou · Inca & Amazonie</option><option>Norvège · Fjords</option></select></div>
+        <div class="sc-field"><label>Durée</label><select><option>7–10 jours</option><option>10–14 jours</option><option>15–21 jours</option><option>3 semaines et +</option></select></div>
+        <div class="sc-field"><label>Voyageurs</label><select><option>Solo</option><option>En couple</option><option>Famille</option><option>Groupe (4+)</option></select></div>
+        <button class="sc-btn">Concevoir mon voyage</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dest" id="dest">
+  <div class="ctr">
+    <div class="sec-eyebrow reveal">Destinations phares</div>
+    <h2 class="sec-h2 reveal">Nos coups de cœur</h2>
+    <p class="sec-lead reveal">Des itinéraires construits sur des années d'exploration, avec des partenaires locaux triés sur le volet.</p>
+    <div class="dest-grid reveal">
+      <div class="dest-card"><div class="dest-card-bg">Japan</div><div class="dest-info"><div class="dest-region">Asie · Pacifique</div><div class="dest-name">Japon Profond</div><div class="dest-nights">12 nuits · Dès 4 200 €</div></div></div>
+      <div class="dest-card"><div class="dest-card-bg">IS</div><div class="dest-info"><div class="dest-region">Europe du Nord</div><div class="dest-name">Islande</div><div class="dest-nights">8 nuits · Dès 2 800 €</div></div></div>
+      <div class="dest-card"><div class="dest-card-bg">MA</div><div class="dest-info"><div class="dest-region">Afrique · Moyen-Orient</div><div class="dest-name">Maroc Exclusif</div><div class="dest-nights">9 nuits · Dès 1 900 €</div></div></div>
+    </div>
+    <div class="dest-row2 reveal">
+      <div class="dest-card"><div class="dest-card-bg">PE</div><div class="dest-info"><div class="dest-region">Amérique du Sud</div><div class="dest-name">Pérou & Bolivie</div><div class="dest-nights">14 nuits · Dès 3 600 €</div></div></div>
+      <div class="dest-card"><div class="dest-card-bg">NO</div><div class="dest-info"><div class="dest-region">Europe du Nord</div><div class="dest-name">Norvège</div><div class="dest-nights">10 nuits · Dès 3 100 €</div></div></div>
+      <div class="dest-card"><div class="dest-card-bg">Tanzania</div><div class="dest-info"><div class="dest-region">Afrique de l'Est</div><div class="dest-name">Safari Tanzanie</div><div class="dest-nights">10 nuits · Dès 5 800 €</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="exp" id="exp">
+  <div class="ctr">
+    <div class="sec-eyebrow reveal">Notre promesse</div>
+    <h2 class="sec-h2 reveal">L'expérience Atlas</h2>
+    <div class="exp-grid">
+      <div class="exp-item reveal"><span class="exp-icon">✦</span><div class="exp-title">100% sur mesure</div><p class="exp-desc">Aucun voyage identique. Chaque itinéraire est composé de zéro selon vos désirs et votre budget.</p></div>
+      <div class="exp-item reveal"><span class="exp-icon">◈</span><div class="exp-title">Partenaires locaux</div><p class="exp-desc">Guides certifiés, hébergements sélectionnés, chauffeurs de confiance. 8 ans de terrain.</p></div>
+      <div class="exp-item reveal"><span class="exp-icon">⬡</span><div class="exp-title">Assistance 24/7</div><p class="exp-desc">Un numéro direct pendant tout votre voyage. Nous gérons l'imprévu pour que vous profitiez.</p></div>
+      <div class="exp-item reveal"><span class="exp-icon">◇</span><div class="exp-title">Voyage responsable</div><p class="exp-desc">Hébergements locaux, activités durables, offset carbone inclus dans tous nos séjours.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-s" id="contact">
+  <div class="ctr">
+    <div class="cta-inner reveal">
+      <div class="sec-eyebrow" style="margin-bottom:1.25rem">Conciergerie voyage</div>
+      <h2>Votre voyage<br><em style="color:var(--gold2)">commence ici.</em></h2>
+      <p>Racontez-nous votre rêve. En 48h, notre équipe vous soumet un itinéraire personnalisé avec devis détaillé — sans engagement.</p>
+      <a class="btn-gold" href="mailto:bonjour@atlas-voyages.fr">Démarrer ma demande →</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="ctr">
+  <a class="f-logo" href="#">Atlas</a>
+  <div class="f-links"><a href="#dest">Destinations</a><a href="#exp">Expériences</a><a href="#contact">Contact</a></div>
+  <p class="f-copy">© 2026 Atlas Voyages · Site réalisé par <a href="index.html" style="color:rgba(184,150,90,.4);text-decoration:none">Elies.dev</a></p>
+</div></footer>
+
+<a class="pbadge" href="index.html"><div class="pbadge-dot"></div><span class="pbadge-txt">Concept · Réalisé par <strong>Elies.dev</strong></span></a>
+
+<script>
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.07+'s';obs.observe(el)});
+window.addEventListener('scroll',()=>{document.querySelector('nav').style.background=window.scrollY>60?'rgba(6,9,15,.98)':'rgba(6,9,15,.85)'},{passive:true});
+</script>
+</body>
+</html>

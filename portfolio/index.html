@@ -1,0 +1,333 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Elies Benyahia — Développeur Web Freelance. Sites vitrine, e-commerce, applications web. Disponible pour missions freelance ou CDI.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<title>Elies Benyahia — Développeur Web Freelance</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234c84ff'/><text x='16' y='23' text-anchor='middle' font-family='system-ui' font-weight='800' font-size='20' fill='white'>E</text></svg>">
+</head>
+<body>
+<header class="hdr">
+  <a class="logo" href="index.html"><img class="logo-img" src="ChatGPT Image 6 mars 2026, 15_11_55.png" alt="Elies.dev"><span class="dot"></span></a>
+  <nav>
+    <a href="index.html" class="active" data-i18n="nav_home">Accueil</a>
+    <a href="skills.html" data-i18n="nav_skills">Compétences</a>
+    <a href="projects.html" data-i18n="nav_projects">Projets</a>
+    <a href="contact.html" data-i18n="nav_contact">Contact</a>
+  </nav>
+  <div class="hdr-r">
+    <a class="ico" href="https://github.com/Elies75013" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+      <svg width="17" height="17" viewBox="0 0 16 16" fill="none"><path d="M8 .198a8 8 0 00-2.53 15.59c.4.074.55-.174.55-.386 0-.19-.007-.693-.01-1.36-2.01.437-2.43-.97-2.43-.97-.364-.925-.89-1.172-.89-1.172-.727-.497.055-.487.055-.487.803.057 1.225.825 1.225.825.714 1.223 1.873.87 2.33.665.073-.517.28-.87.507-1.07-1.602-.183-3.287-.801-3.287-3.566 0-.788.282-1.433.744-1.937-.075-.183-.323-.922.07-1.922 0 0 .606-.194 1.986.737A6.9 6.9 0 018 4.847c.614.003 1.233.083 1.81.244 1.38-.931 1.985-.737 1.985-.737.394 1 .147 1.74.072 1.923.463.504.744 1.15.744 1.937 0 2.776-1.688 3.38-3.295 3.56.287.247.543.735.543 1.48 0 1.069-.01 1.932-.01 2.195 0 .214.146.463.555.385A8 8 0 008 .198z" fill="currentColor"/></svg>
+    </a>
+    <div class="ctrl-group">
+      <button class="ctrl-btn on" id="langFR" onclick="setLang('fr')">FR</button>
+      <button class="ctrl-btn" id="langEN" onclick="setLang('en')">EN</button>
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg id="iconSun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg id="iconMoon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+    </div>
+    <a class="cta-hdr" href="contact.html" data-i18n="cta_hdr">Me contacter</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html" data-i18n="nav_home">Accueil</a>
+  <a href="skills.html" data-i18n="nav_skills">Compétences</a>
+  <a href="projects.html" data-i18n="nav_projects">Projets</a>
+  <a href="contact.html" data-i18n="nav_contact">Contact</a>
+</div>
+
+<section style="padding-top:62px">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-2col">
+      <div class="hero-left">
+        <p class="lbl" data-i18n="hero_lbl">Développeur Web Freelance · Paris</p>
+        <h1 data-i18n-html="hero_h1">Je construis des<br>expériences web<br><em>qui convertissent.</em></h1>
+        <p class="hero-desc" data-i18n-html="hero_desc">Je transforme vos idées en sites et applications web qui génèrent de vrais résultats. Design soigné, code robuste, livraison dans les délais — un seul interlocuteur de A à Z. Disponible sur <strong style="color:var(--text)">Malt</strong> et en direct.</p>
+        <div class="hero-actions">
+          <a class="btn-p" href="projects.html" data-i18n="hero_btn_p">Voir mes projets</a>
+          <a class="btn-s" href="contact.html" data-i18n="hero_btn_s">Discutons de votre projet →</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="pc-wrap" id="pcCard">
+          <div class="pc-behind"></div>
+          <div class="pc-shell" id="pcShell">
+            <div class="pc-card">
+              <div class="pc-inside">
+                <div class="pc-shine"></div>
+                <div class="pc-glare"></div>
+                <div class="pc-details-layer">
+                  <div class="pc-name">Elies B.</div>
+                  <div class="pc-title">Développeur Web</div>
+                </div>
+              </div>
+              <div class="pc-bar">
+                <div class="pc-bar-left">
+                  <img class="pc-avatar" src="ChatGPT Image 6 mars 2026, 15_11_55.png" alt="Elies">
+                  <div class="pc-bar-text">
+                    <span class="pc-handle">@elies.dev</span>
+                    <span class="pc-status"><span class="pc-status-dot"></span>Disponible</span>
+                  </div>
+                </div>
+                <a class="pc-btn" href="contact.html" data-i18n="cta_hdr">Me contacter</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-n">7+</div><div class="stat-l" data-i18n="stat_projects">Projets livrés</div></div>
+      <div><div class="stat-n">100%</div><div class="stat-l" data-i18n="stat_satisfaction">Satisfaction client</div></div>
+      <div><div class="stat-n">24h</div><div class="stat-l" data-i18n="stat_response">Délai de réponse</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="ctr">
+    <div class="sec-lbl" data-i18n="sec_services">Ce que je propose</div>
+    <div class="svc-grid">
+      <div class="svc"><div class="svc-n">01</div><div class="svc-title" data-i18n="svc1_title">Développement Frontend</div><p class="svc-desc" data-i18n="svc1_desc">Des interfaces qui retiennent l'attention et convertissent. Animations fluides, performance optimisée, responsive parfait — vos visiteurs vivent une expérience, pas juste une page.</p><div class="svc-tags"><span class="svc-tag">HTML/CSS</span><span class="svc-tag">JavaScript</span><span class="svc-tag">React</span></div></div>
+      <div class="svc"><div class="svc-n">02</div><div class="svc-title" data-i18n="svc2_title">Développement Fullstack</div><p class="svc-desc" data-i18n="svc2_desc">Un produit complet, de l'interface à la base de données. API, authentification, déploiement — je suis votre interlocuteur unique, responsable de l'intégralité du périmètre technique.</p><div class="svc-tags"><span class="svc-tag">Node.js</span><span class="svc-tag">PHP</span><span class="svc-tag">MySQL</span></div></div>
+      <div class="svc"><div class="svc-n">03</div><div class="svc-title" data-i18n="svc3_title">Site Vitrine &amp; E-commerce</div><p class="svc-desc" data-i18n="svc3_desc">Une présence en ligne qui travaille pour vous 24h/24. Landing pages, vitrines, boutiques — optimisées pour le SEO et la conversion, faciles à gérer au quotidien.</p><div class="svc-tags"><span class="svc-tag">E-commerce</span><span class="svc-tag">SEO</span><span class="svc-tag">Performance</span></div></div>
+      <div class="svc"><div class="svc-n">04</div><div class="svc-title" data-i18n="svc4_title">Intégration HTML / CSS</div><p class="svc-desc" data-i18n="svc4_desc">Votre maquette Figma ou Adobe XD devient du code pixel-perfect. Accessible, optimisé, maintenable — un HTML que vous pouvez faire évoluer sans friction.</p><div class="svc-tags"><span class="svc-tag">Figma</span><span class="svc-tag">Pixel-perfect</span><span class="svc-tag">WCAG</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="ctr">
+    <div class="sec-lbl" data-i18n="sec_process">Comment ça se passe</div>
+    <div class="proc-grid">
+      <div class="proc-item">
+        <div class="proc-n">01</div>
+        <div>
+          <div class="proc-title" data-i18n="proc1_title">Brief &amp; Estimation gratuite</div>
+          <p class="proc-desc" data-i18n="proc1_desc">On échange 30 minutes sur votre projet. Vous recevez une proposition détaillée avec périmètre, délai et tarif fixe — sans engagement, sans surprise.</p>
+        </div>
+      </div>
+      <div class="proc-item">
+        <div class="proc-n">02</div>
+        <div>
+          <div class="proc-title" data-i18n="proc2_title">Développement &amp; Points réguliers</div>
+          <p class="proc-desc" data-i18n="proc2_desc">Je travaille en cycles courts avec des livrables intermédiaires visibles. Vous suivez l'avancement en temps réel et donnez du feedback à chaque étape clé.</p>
+        </div>
+      </div>
+      <div class="proc-item">
+        <div class="proc-n">03</div>
+        <div>
+          <div class="proc-title" data-i18n="proc3_title">Livraison &amp; Support 30 jours inclus</div>
+          <p class="proc-desc" data-i18n="proc3_desc">Déploiement, transfert des accès, documentation technique. Je reste disponible 30 jours après livraison pour toute correction ou ajustement, sans frais supplémentaires.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="ctr">
+    <div class="proj-head">
+      <div class="sec-lbl" style="margin-bottom:0" data-i18n="sec_recent">Projets récents</div>
+      <a href="projects.html"><span data-i18n="all_projects">Tous les projets</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="home-proj-grid">
+
+      <a class="home-proj-card" href="demo-restaurant.html" target="_blank" rel="noopener noreferrer">
+        <div class="home-proj-img">
+          <img src="1.png" alt="Racines Restaurant" loading="lazy">
+          <div class="home-proj-overlay"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+        </div>
+        <div class="home-proj-body">
+          <div class="home-proj-meta"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+          <div class="home-proj-name" data-i18n="p_c1_title">Racines — Restaurant Gastronomique</div>
+        </div>
+      </a>
+
+      <a class="home-proj-card" href="demo-coaching.html" target="_blank" rel="noopener noreferrer">
+        <div class="home-proj-img">
+          <img src="2.png" alt="FORMA Studio" loading="lazy">
+          <div class="home-proj-overlay"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+        </div>
+        <div class="home-proj-body">
+          <div class="home-proj-meta"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+          <div class="home-proj-name" data-i18n="p_c2_title">FORMA Studio — Coach Sportif</div>
+        </div>
+      </a>
+
+      <a class="home-proj-card" href="demo-agency.html" target="_blank" rel="noopener noreferrer">
+        <div class="home-proj-img">
+          <img src="3.png" alt="Kōdo Agence" loading="lazy">
+          <div class="home-proj-overlay"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+        </div>
+        <div class="home-proj-body">
+          <div class="home-proj-meta"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+          <div class="home-proj-name" data-i18n="p_c3_title">Kōdo — Agence Créative Digitale</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="ctr">
+    <div class="cta-inner">
+      <div>
+        <h2 data-i18n-html="cta_h2">Prêt à lancer votre <em>projet</em> ?</h2>
+        <div class="avail"><span class="avail-dot"></span><span data-i18n="avail_txt">Disponible — réponse sous 24h</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.9rem">
+        <a class="btn-p" href="contact.html" data-i18n="cta_btn_p">Démarrer un projet →</a>
+        <a class="btn-s" href="https://www.malt.fr" target="_blank" rel="noopener noreferrer" data-i18n="cta_btn_s">Voir mon profil Malt</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p data-i18n="footer_txt">© 2026 Elies Benyahia · Développeur Web Freelance · Paris</p>
+  <div class="f-links">
+    <a href="https://github.com/Elies75013" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="contact.html" data-i18n="nav_contact">Contact</a>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script>
+// Cursor glow
+const glow = document.createElement('div');
+glow.id = 'cursor-glow';
+document.body.appendChild(glow);
+document.addEventListener('mousemove', e => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+});
+// Scroll progress
+const prog = document.createElement('div');
+prog.className = 'scroll-progress';
+document.body.appendChild(prog);
+window.addEventListener('scroll', () => {
+  const p = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+  prog.style.width = (p * 100) + '%';
+}, {passive: true});
+// Scroll reveal
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); revObs.unobserve(e.target); }});
+}, {threshold: 0.1, rootMargin: '0px 0px -40px 0px'});
+document.querySelectorAll('.svc, .proc-item, .home-proj-card, .cta-inner').forEach((el, i) => {
+  el.classList.add('reveal');
+  el.style.transitionDelay = (i % 4) * 0.09 + 's';
+  revObs.observe(el);
+});
+// Animated counters
+function countUp(el) {
+  const txt = el.textContent.trim();
+  let num, suf;
+  if(txt.endsWith('+')){ num = parseInt(txt); suf = '+'; }
+  else if(txt.endsWith('%')){ num = parseInt(txt); suf = '%'; }
+  else return;
+  let s = null;
+  const tick = ts => {
+    if(!s) s = ts;
+    const p = Math.min((ts - s) / 1600, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.floor(ease * num) + suf;
+    if(p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+const cntObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ countUp(e.target); cntObs.unobserve(e.target); }});
+}, {threshold: 0.8});
+document.querySelectorAll('.stat-n').forEach(el => cntObs.observe(el));
+// ProfileCard tilt engine
+(function(){
+  const wrap = document.getElementById('pcCard');
+  const shell = document.getElementById('pcShell');
+  if(!wrap||!shell) return;
+  const clamp=(v,a=0,b=100)=>Math.min(Math.max(v,a),b);
+  const rnd=v=>parseFloat(v.toFixed(3));
+  const adj=(v,f0,f1,t0,t1)=>rnd(t0+(t1-t0)*(v-f0)/(f1-f0));
+  let cx=0,cy=0,tx=0,ty=0,running=false,lastTs=0,initUntil=0;
+  const TAU=.14;
+  function setVars(x,y){
+    const w=shell.clientWidth||1,h=shell.clientHeight||1;
+    const px=clamp(100/w*x),py=clamp(100/h*y);
+    const bx=adj(px,0,100,35,65),by=adj(py,0,100,35,65);
+    const dist=clamp(Math.hypot(py-50,px-50)/50,0,1);
+    wrap.style.setProperty('--pointer-x',px+'%');
+    wrap.style.setProperty('--pointer-y',py+'%');
+    wrap.style.setProperty('--background-x',bx+'%');
+    wrap.style.setProperty('--background-y',by+'%');
+    wrap.style.setProperty('--pointer-from-center',dist);
+    wrap.style.setProperty('--pointer-from-top',rnd(py/100));
+    wrap.style.setProperty('--pointer-from-left',rnd(px/100));
+    wrap.style.setProperty('--rotate-x',rnd(-((px-50)/6))+'deg');
+    wrap.style.setProperty('--rotate-y',rnd((py-50)/5)+'deg');
+    wrap.style.setProperty('--card-opacity',1);
+  }
+  function step(ts){
+    if(!running) return;
+    if(!lastTs) lastTs=ts;
+    const dt=(ts-lastTs)/1000; lastTs=ts;
+    const tau=ts<initUntil?.55:TAU;
+    const k=1-Math.exp(-dt/tau);
+    cx+=(tx-cx)*k; cy+=(ty-cy)*k;
+    setVars(cx,cy);
+    if(Math.abs(tx-cx)>.05||Math.abs(ty-cy)>.05) requestAnimationFrame(step);
+    else running=false;
+  }
+  function start(){if(running) return; running=true; lastTs=0; requestAnimationFrame(step);}
+  function setTarget(x,y){tx=x;ty=y;start();}
+  let et=null;
+  shell.addEventListener('pointerenter',e=>{
+    shell.classList.add('pc-active','pc-entering');
+    if(et) clearTimeout(et);
+    et=setTimeout(()=>shell.classList.remove('pc-entering'),180);
+    const r=shell.getBoundingClientRect();
+    setTarget(e.clientX-r.left,e.clientY-r.top);
+  });
+  shell.addEventListener('pointermove',e=>{
+    const r=shell.getBoundingClientRect();
+    setTarget(e.clientX-r.left,e.clientY-r.top);
+  });
+  shell.addEventListener('pointerleave',()=>{
+    const ctr=()=>setTarget(shell.clientWidth/2,shell.clientHeight/2);
+    ctr();
+    function chk(){
+      if(Math.hypot(tx-cx,ty-cy)<.6) shell.classList.remove('pc-active');
+      else requestAnimationFrame(chk);
+    }
+    requestAnimationFrame(chk);
+  });
+  // intro sweep
+  cx=shell.clientWidth-50; cy=50;
+  setVars(cx,cy);
+  initUntil=performance.now()+1400;
+  setTarget(shell.clientWidth/2,shell.clientHeight/2);
+  start();
+})();
+// Magnetic buttons
+document.querySelectorAll('.btn-p, .btn-s, .cta-hdr').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const r = btn.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width/2) * 0.18;
+    const y = (e.clientY - r.top - r.height/2) * 0.18;
+    btn.style.transform = `translate(${x}px,${y}px) translateY(-2px)`;
+  });
+  btn.addEventListener('mouseleave', () => btn.style.transform = '');
+});
+</script>
+</body>
+</html>

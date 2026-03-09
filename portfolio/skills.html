@@ -1,0 +1,213 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Stack technique d'Elies Benyahia — Développeur Web Freelance. HTML, CSS, JavaScript, React, PHP, MySQL, Node.js, Git.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<title>Compétences — Elies.dev</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234c84ff'/><text x='16' y='23' text-anchor='middle' font-family='system-ui' font-weight='800' font-size='20' fill='white'>E</text></svg>">
+</head>
+<body>
+<header class="hdr">
+  <a class="logo" href="index.html"><img class="logo-img" src="ChatGPT Image 6 mars 2026, 15_11_55.png" alt="Elies.dev"><span class="dot"></span></a>
+  <nav>
+    <a href="index.html" data-i18n="nav_home">Accueil</a>
+    <a href="skills.html" class="active" data-i18n="nav_skills">Compétences</a>
+    <a href="projects.html" data-i18n="nav_projects">Projets</a>
+    <a href="contact.html" data-i18n="nav_contact">Contact</a>
+  </nav>
+  <div class="hdr-r">
+    <a class="ico" href="https://github.com/Elies75013" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+      <svg width="17" height="17" viewBox="0 0 16 16" fill="none"><path d="M8 .198a8 8 0 00-2.53 15.59c.4.074.55-.174.55-.386 0-.19-.007-.693-.01-1.36-2.01.437-2.43-.97-2.43-.97-.364-.925-.89-1.172-.89-1.172-.727-.497.055-.487.055-.487.803.057 1.225.825 1.225.825.714 1.223 1.873.87 2.33.665.073-.517.28-.87.507-1.07-1.602-.183-3.287-.801-3.287-3.566 0-.788.282-1.433.744-1.937-.075-.183-.323-.922.07-1.922 0 0 .606-.194 1.986.737A6.9 6.9 0 018 4.847c.614.003 1.233.083 1.81.244 1.38-.931 1.985-.737 1.985-.737.394 1 .147 1.74.072 1.923.463.504.744 1.15.744 1.937 0 2.776-1.688 3.38-3.295 3.56.287.247.543.735.543 1.48 0 1.069-.01 1.932-.01 2.195 0 .214.146.463.555.385A8 8 0 008 .198z" fill="currentColor"/></svg>
+    </a>
+    <div class="ctrl-group">
+      <button class="ctrl-btn on" id="langFR" onclick="setLang('fr')">FR</button>
+      <button class="ctrl-btn" id="langEN" onclick="setLang('en')">EN</button>
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg id="iconSun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg id="iconMoon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+    </div>
+    <a class="cta-hdr" href="contact.html" data-i18n="cta_hdr">Me contacter</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html" data-i18n="nav_home">Accueil</a>
+  <a href="skills.html" data-i18n="nav_skills">Compétences</a>
+  <a href="projects.html" data-i18n="nav_projects">Projets</a>
+  <a href="contact.html" data-i18n="nav_contact">Contact</a>
+</div>
+
+<div style="padding-top:62px">
+  <div class="page-hero">
+    <div class="ctr">
+      <div class="lbl" data-i18n="s_pg_lbl">Stack technique</div>
+      <h1 data-i18n-html="s_pg_h1">Des outils maîtrisés,<br>mis au service de<br><em>vos projets.</em></h1>
+      <p data-i18n="s_pg_sub">Voici les technologies sur lesquelles je travaille quotidiennement — du markup au serveur, en passant par les bases de données et le versioning.</p>
+    </div>
+  </div>
+
+  <section class="sk-section">
+    <div class="ctr">
+      <div class="sk-head">
+        <div class="sk-label"><span data-i18n="s_fe_lbl">Frontend</span><strong data-i18n="s_fe_strong">Interfaces & UI</strong></div>
+        <div class="sk-grid">
+          <div class="sk-card">
+            <div class="sk-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+            <div class="sk-name">HTML5</div>
+            <div class="sk-desc" data-i18n="s_html5_desc">Sémantique, accessibilité, structure propre et conforme aux standards W3C.</div>
+          </div>
+          <div class="sk-card">
+            <div class="sk-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+            <div class="sk-name">CSS3</div>
+            <div class="sk-desc" data-i18n="s_css3_desc">Flexbox, Grid, animations, responsive design, variables CSS, pseudo-éléments.</div>
+          </div>
+          <div class="sk-card">
+            <div class="sk-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+            <div class="sk-name">JavaScript</div>
+            <div class="sk-desc" data-i18n="s_js_desc">ES6+, DOM manipulation, fetch API, gestion d'événements, logique métier.</div>
+          </div>
+          <div class="sk-card">
+            <div class="sk-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div>
+            <div class="sk-name">React</div>
+            <div class="sk-desc" data-i18n="s_react_desc">Composants, hooks, state management, SPA, intégration d'API REST.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sk-section">
+    <div class="ctr">
+      <div class="sk-head">
+        <div class="sk-label"><span data-i18n="s_be_lbl">Backend</span><strong data-i18n="s_be_strong">Serveur & BDD</strong></div>
+        <div class="sk-grid">
+          <div class="sk-card">
+            <div class="sk-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12.55a11 11 0 0014.08 0M1.42 9a16 16 0 0021.16 0M8.53 16.11a6 6 0 006.95 0M12 20h.01"/></svg></div>
+            <div class="sk-name">PHP</div>
+            <div class="sk-desc" data-i18n="s_php_desc">Développement back-end, formulaires sécurisés, sessions, requêtes PDO.</div>
+          </div>
+          <div class="sk-card">
+            <div class="sk-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+            <div class="sk-name">MySQL</div>
+            <div class="sk-desc" data-i18n="s_mysql_desc">Conception de schémas, requêtes SQL complexes, jointures, optimisation.</div>
+          </div>
+          <div class="sk-card">
+            <div class="sk-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+            <div class="sk-name">Node.js</div>
+            <div class="sk-desc" data-i18n="s_nodejs_desc">Création d'API REST, gestion de routes avec Express, middleware, JSON.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sk-section">
+    <div class="ctr">
+      <div class="sk-head">
+        <div class="sk-label"><span data-i18n="s_tools_lbl">Outils</span><strong data-i18n="s_tools_strong">Workflow & DevOps</strong></div>
+        <div class="sk-grid">
+          <div class="sk-card">
+            <div class="sk-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 012 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg></div>
+            <div class="sk-name">Git &amp; GitHub</div>
+            <div class="sk-desc" data-i18n="s_git_desc">Versioning, branches, pull requests, résolution de conflits, collaboration.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tools-section">
+    <div class="ctr">
+      <div class="side-sec-lbl" data-i18n="s_tools_sec">Outils & environnements</div>
+      <div class="tools-grid">
+        <span class="tool">VS Code</span><span class="tool">Figma</span><span class="tool">npm / yarn</span>
+        <span class="tool">Postman</span><span class="tool">XAMPP</span><span class="tool">phpMyAdmin</span>
+        <span class="tool">Chrome DevTools</span><span class="tool">GitHub Pages</span><span class="tool">Bash / Terminal</span>
+        <span class="tool">REST API</span><span class="tool">Responsive Design</span><span class="tool">SEO technique</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="approach">
+    <div class="ctr">
+      <div class="side-sec-lbl" data-i18n="s_approach_sec">Ma façon de travailler</div>
+      <div class="approach-grid">
+        <div class="ap">
+          <div class="ap-n">01</div>
+          <div class="ap-title" data-i18n="s_ap1_title">Code propre, toujours</div>
+          <p class="ap-desc" data-i18n="s_ap1_desc">Je ne livre pas du code qui fonctionne juste. Je livre du code lisible, commenté et maintenable — parce que vous devrez peut-être le modifier dans 2 ans.</p>
+        </div>
+        <div class="ap">
+          <div class="ap-n">02</div>
+          <div class="ap-title" data-i18n="s_ap2_title">Communication fluide</div>
+          <p class="ap-desc" data-i18n="s_ap2_desc">Disponible, réactif, je donne régulièrement des points d'avancement. Pas de mauvaises surprises à la livraison.</p>
+        </div>
+        <div class="ap">
+          <div class="ap-n">03</div>
+          <div class="ap-title" data-i18n="s_ap3_title">Livraison dans les délais</div>
+          <p class="ap-desc" data-i18n="s_ap3_desc">Je travaille avec des estimations réalistes et un planning clair. Je préviens toujours à l'avance si un imprévu se présente.</p>
+        </div>
+      </div>
+      <div style="margin-top:3rem;text-align:center">
+        <a class="btn-p" href="contact.html" data-i18n="s_cta_start">Démarrer un projet →</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p data-i18n="footer_txt">© 2026 Elies Benyahia · Développeur Web Freelance · Paris</p>
+  <div class="f-links">
+    <a href="https://github.com/Elies75013" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="contact.html" data-i18n="nav_contact">Contact</a>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script>
+// Cursor glow
+const glow = document.createElement('div');
+glow.id = 'cursor-glow';
+document.body.appendChild(glow);
+document.addEventListener('mousemove', e => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+});
+// Scroll progress
+const prog = document.createElement('div');
+prog.className = 'scroll-progress';
+document.body.appendChild(prog);
+window.addEventListener('scroll', () => {
+  const p = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+  prog.style.width = (p * 100) + '%';
+}, {passive: true});
+// Scroll reveal
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); revObs.unobserve(e.target); }});
+}, {threshold: 0.1});
+document.querySelectorAll('.sk-card, .ap, .tool').forEach((el, i) => {
+  el.classList.add('reveal');
+  el.style.transitionDelay = (i % 6) * 0.06 + 's';
+  revObs.observe(el);
+});
+// Magnetic buttons
+document.querySelectorAll('.btn-p, .cta-hdr').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const r = btn.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width/2) * 0.18;
+    const y = (e.clientY - r.top - r.height/2) * 0.18;
+    btn.style.transform = `translate(${x}px,${y}px) translateY(-2px)`;
+  });
+  btn.addEventListener('mouseleave', () => btn.style.transform = '');
+});
+</script>
+</body>
+</html>

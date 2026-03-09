@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kōdo — Agence Créative Digitale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#070810;--bg2:#0d0f1f;--bg3:#13152a;--cyan:#00e5cc;--cyan2:#7affee;--text:#e8eaf6;--muted:#6e7299;--border:rgba(0,229,204,.12);--r:4px}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;height:68px;background:rgba(7,8,16,.8);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Space Mono',monospace;font-size:1.1rem;color:var(--cyan);text-decoration:none;letter-spacing:.05em}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.83rem;letter-spacing:.08em;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{background:transparent;border:1px solid var(--cyan);color:var(--cyan);font-family:'Space Grotesk',sans-serif;font-size:.8rem;font-weight:500;padding:.55rem 1.25rem;border-radius:var(--r);text-decoration:none;transition:background .2s,color .2s}
+.nav-cta:hover{background:var(--cyan);color:var(--bg)}
+/* HERO */
+.hero{padding-top:68px;min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,204,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,204,.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.hero-glow{position:absolute;top:20%;left:30%;width:600px;height:600px;background:radial-gradient(circle,rgba(0,229,204,.08) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:1100px;margin:0 auto;padding:5rem 2rem;position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:.6rem;font-family:'Space Mono',monospace;font-size:.72rem;color:var(--cyan);border:1px solid var(--border);padding:.35rem 1rem;border-radius:var(--r);margin-bottom:2rem}
+.hero-tag::before{content:'';width:6px;height:6px;background:var(--cyan);border-radius:50%;animation:blink 1.5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+h1{font-size:clamp(3rem,7vw,6rem);font-weight:700;line-height:1.0;letter-spacing:-.03em;margin-bottom:1.5rem}
+h1 .line2{color:var(--cyan)}
+h1 .outline{-webkit-text-stroke:1px var(--text);color:transparent}
+.hero-sub{color:var(--muted);font-size:1.05rem;max-width:480px;line-height:1.65;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:4rem}
+.btn-cyan{background:var(--cyan);color:var(--bg);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.85rem;padding:.85rem 2rem;border-radius:var(--r);text-decoration:none;border:none;cursor:pointer;transition:background .2s,transform .15s}
+.btn-cyan:hover{background:var(--cyan2);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid rgba(232,234,246,.2);font-size:.85rem;padding:.85rem 2rem;border-radius:var(--r);text-decoration:none;transition:border-color .2s}
+.btn-ghost:hover{border-color:var(--text)}
+.hero-clients{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.hero-clients-lbl{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.client-tag{border:1px solid var(--border);border-radius:var(--r);padding:.3rem .75rem;font-size:.75rem;color:rgba(232,234,246,.4)}
+/* SERVICES */
+.services{padding:7rem 2rem;background:var(--bg2)}
+.ctr{max-width:1100px;margin:0 auto}
+.sec-tag{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--cyan);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1rem}
+.sec-h2{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;letter-spacing:-.03em;margin-bottom:.75rem}
+.sec-lead{color:var(--muted);font-size:.95rem;max-width:480px;margin-bottom:3.5rem}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.svc-card{background:var(--bg2);padding:2.5rem 2rem;position:relative;overflow:hidden;transition:background .3s}
+.svc-card:hover{background:var(--bg3)}
+.svc-num{font-family:'Space Mono',monospace;font-size:.72rem;color:var(--cyan);margin-bottom:1.5rem;letter-spacing:.1em}
+.svc-title{font-size:1.1rem;font-weight:600;margin-bottom:.75rem}
+.svc-desc{font-size:.85rem;color:var(--muted);line-height:1.65}
+.svc-arrow{position:absolute;bottom:2rem;right:2rem;width:32px;height:32px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:border-color .2s,color .2s}
+.svc-card:hover .svc-arrow{border-color:var(--cyan);color:var(--cyan)}
+/* WORK */
+.work{padding:7rem 2rem}
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem}
+.work-item{background:var(--bg3);border:1px solid var(--border);border-radius:8px;overflow:hidden;position:relative;aspect-ratio:16/10;display:flex;align-items:flex-end;padding:2rem;transition:border-color .3s}
+.work-item:hover{border-color:var(--cyan)}
+.work-item-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:6rem;color:rgba(0,229,204,.04);font-weight:700;font-family:'Space Mono',monospace;letter-spacing:-.05em;user-select:none}
+.work-info{position:relative;z-index:1}
+.work-cat{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.35rem}
+.work-title{font-size:1rem;font-weight:600}
+/* CTA */
+.cta-s{padding:6rem 2rem;background:var(--bg2)}
+.cta-box{border:1px solid var(--border);border-radius:8px;padding:4rem 3rem;position:relative;overflow:hidden;max-width:800px;margin:0 auto;text-align:center}
+.cta-box::before{content:'';position:absolute;top:-40%;left:-10%;width:120%;height:200%;background:radial-gradient(ellipse at 50% 50%,rgba(0,229,204,.05) 0%,transparent 60%);pointer-events:none}
+.cta-box h2{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;letter-spacing:-.03em;margin-bottom:1rem}
+.cta-box p{color:var(--muted);max-width:440px;margin:0 auto 2rem}
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;max-width:none}
+footer .ctr{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;width:100%}
+.footer-logo{font-family:'Space Mono',monospace;color:var(--cyan);font-size:1rem;text-decoration:none}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{color:var(--muted);font-size:.8rem;text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--text)}
+.footer-copy{font-size:.75rem;color:rgba(110,114,153,.4)}
+/* BADGE */
+.pbadge{position:fixed;bottom:1.25rem;left:1.25rem;z-index:200;background:rgba(7,8,16,.9);border:1px solid var(--border);border-radius:var(--r);padding:.5rem .85rem;backdrop-filter:blur(8px);text-decoration:none;display:flex;align-items:center;gap:.5rem;transition:border-color .2s}
+.pbadge:hover{border-color:var(--cyan)}
+.pbadge-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan)}
+.pbadge-txt{font-size:.7rem;color:var(--muted);white-space:nowrap}
+.pbadge-txt strong{color:var(--text);font-weight:500}
+/* RESPONSIVE */
+@media(max-width:900px){nav{padding:0 1.25rem}.nav-links{display:none}.services-grid{grid-template-columns:1fr}.work-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.hero-inner{padding:3rem 1.25rem}section{padding:4rem 1.25rem}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.reveal.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="#">KŌDO_</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Réalisations</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Démarrer un projet</a>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">Agence créative · Paris · Disponible</div>
+    <h1>
+      On crée des<br>
+      <span class="line2">expériences</span><br>
+      <span class="outline">mémorables.</span>
+    </h1>
+    <p class="hero-sub">Design, développement et stratégie digitale pour les marques qui refusent d'être ordinaires. On transforme vos idées en produits qui marquent.</p>
+    <div class="hero-btns">
+      <a class="btn-cyan" href="#work">Voir nos travaux</a>
+      <a class="btn-ghost" href="#contact">Parlons de votre projet</a>
+    </div>
+    <div class="hero-clients">
+      <span class="hero-clients-lbl">Confiance</span>
+      <span class="client-tag">Startup SaaS</span>
+      <span class="client-tag">E-commerce</span>
+      <span class="client-tag">Marques mode</span>
+      <span class="client-tag">Fintech</span>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="ctr">
+    <div class="sec-tag reveal">// Ce qu'on fait</div>
+    <h2 class="sec-h2 reveal">Services</h2>
+    <p class="sec-lead reveal">Du concept à la mise en ligne — on maîtrise toute la chaîne de valeur.</p>
+    <div class="services-grid">
+      <div class="svc-card reveal">
+        <div class="svc-num">01 /</div>
+        <div class="svc-title">Design d'Expérience</div>
+        <p class="svc-desc">UI/UX, design system, prototypage Figma. On conçoit des interfaces que les utilisateurs adorent utiliser.</p>
+        <div class="svc-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-num">02 /</div>
+        <div class="svc-title">Développement Web</div>
+        <p class="svc-desc">Front-end performant, back-end robuste, intégrations API. Du code propre, testé et maintainable.</p>
+        <div class="svc-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-num">03 /</div>
+        <div class="svc-title">Stratégie Digitale</div>
+        <p class="svc-desc">Branding, SEO technique, performance et conversion. On aligne votre présence digitale avec vos objectifs business.</p>
+        <div class="svc-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="ctr">
+    <div class="sec-tag reveal">// Travaux récents</div>
+    <h2 class="sec-h2 reveal">Réalisations</h2>
+    <div class="work-grid">
+      <div class="work-item reveal">
+        <div class="work-item-bg">01</div>
+        <div class="work-info"><div class="work-cat">SaaS · Web App</div><div class="work-title">Dashboard Analytics — Fintech</div></div>
+      </div>
+      <div class="work-item reveal">
+        <div class="work-item-bg">02</div>
+        <div class="work-info"><div class="work-cat">E-commerce · Branding</div><div class="work-title">Boutique mode premium</div></div>
+      </div>
+      <div class="work-item reveal">
+        <div class="work-item-bg">03</div>
+        <div class="work-info"><div class="work-cat">Site vitrine · UX</div><div class="work-title">Cabinet d'architecture Paris</div></div>
+      </div>
+      <div class="work-item reveal">
+        <div class="work-item-bg">04</div>
+        <div class="work-info"><div class="work-cat">Application mobile · UI</div><div class="work-title">App de suivi santé & sport</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-s" id="contact">
+  <div class="ctr">
+    <div class="cta-box reveal">
+      <div class="sec-tag" style="margin-bottom:1.25rem">// Prêt à démarrer ?</div>
+      <h2>Construisons quelque<br>chose d'<span style="color:var(--cyan)">exceptionnel.</span></h2>
+      <p>Dites-nous ce que vous avez en tête. On vous répond sous 24h avec une première approche et une estimation.</p>
+      <a class="btn-cyan" href="mailto:hello@kodo-agency.fr">Nous contacter →</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="ctr">
+  <a class="footer-logo" href="#">KŌDO_</a>
+  <div class="footer-links">
+    <a href="#services">Services</a><a href="#work">Travaux</a><a href="#contact">Contact</a>
+  </div>
+  <p class="footer-copy">© 2026 Kōdo Agency · Site réalisé par <a href="index.html" style="color:rgba(0,229,204,.5);text-decoration:none">Elies.dev</a></p>
+</div></footer>
+
+<a class="pbadge" href="index.html">
+  <div class="pbadge-dot"></div>
+  <span class="pbadge-txt">Concept · Réalisé par <strong>Elies.dev</strong></span>
+</a>
+
+<script>
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.07+'s';obs.observe(el)});
+</script>
+</body>
+</html>
